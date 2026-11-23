@@ -44,9 +44,10 @@
     /* Buttons & Inputs */
     .btn { background: var(--card-2); color: var(--text); border: 1px solid var(--border); padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 500; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
     .btn:hover:not(:disabled) { border-color: var(--accent); }
+    .btn:disabled { cursor: not-allowed; opacity: 0.85; }
     .btn-primary { background: var(--accent); color: #022c22; border: none; font-weight: 600; }
     .btn-primary:hover:not(:disabled) { background: #6ee7b7; }
-    .btn-done { background: rgba(52, 211, 153, 0.15); color: var(--accent); border: 1px solid rgba(52, 211, 153, 0.4); font-weight: 600; cursor: not-allowed; opacity: 0.95; }
+    .btn-done-locked { background: rgba(52, 211, 153, 0.14); color: var(--accent); border: 1px solid rgba(52, 211, 153, 0.45); font-weight: 600; cursor: default !important; }
     .btn-danger { background: rgba(248, 113, 113, 0.15); color: var(--danger); border-color: rgba(248, 113, 113, 0.3); }
     .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
 
@@ -78,41 +79,40 @@
     .filter-bar { display: grid; grid-template-columns: 240px 1fr; gap: 12px; margin-bottom: 20px; }
     @media (max-width: 640px) { .filter-bar { grid-template-columns: 1fr; } }
 
-    /* Month & Week Accordion */
-    .month-box { border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px; overflow: hidden; background: rgba(15, 23, 42, 0.4); }
-    .month-header { background: var(--card-2); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; transition: 0.2s; }
-    .month-header:hover { background: #1c2944; }
-    .month-title-wrap { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
-    .latest-badge { background: rgba(52, 211, 153, 0.18); color: var(--accent); font-size: 11px; padding: 2px 9px; border-radius: 99px; font-weight: 600; }
-    .month-body { padding: 16px; }
-    .month-box.collapsed .month-body { display: none; }
-    .month-box.collapsed .arrow-m { transform: rotate(-90deg); }
-    .arrow-m { transition: transform 0.2s; font-size: 12px; color: var(--muted); }
+    /* Month & Week Accordions */
+    .month-box { border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px; overflow: hidden; background: rgba(15, 23, 42, 0.45); }
+    .month-header { width: 100%; background: var(--card-2); color: var(--text); border: none; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 16px; font-weight: 700; text-align: left; }
+    .month-header:hover { background: #1c2842; }
+    .month-body { padding: 16px; display: block; }
+    .month-body.collapsed { display: none; }
 
-    .week-box { border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 12px; margin-bottom: 14px; overflow: hidden; background: rgba(9, 14, 28, 0.5); }
-    .week-header { background: rgba(30, 41, 59, 0.7); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; font-size: 14px; font-weight: 600; color: #38bdf8; }
-    .week-header:hover { background: rgba(30, 41, 59, 0.95); }
-    .week-body { padding: 14px; }
-    .week-box.collapsed .week-body { display: none; }
-    .week-box.collapsed .arrow-w { transform: rotate(-90deg); }
-    .arrow-w { transition: transform 0.2s; font-size: 11px; }
+    .week-box { border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 12px; margin-bottom: 14px; background: rgba(9, 14, 28, 0.6); overflow: hidden; }
+    .week-box:last-child { margin-bottom: 0; }
+    .week-header { width: 100%; background: rgba(30, 41, 59, 0.55); color: #e2e8f0; border: none; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 14px; font-weight: 600; text-align: left; }
+    .week-header:hover { background: rgba(30, 41, 59, 0.85); }
+    .week-body { padding: 14px 16px; display: block; }
+    .week-body.collapsed { display: none; }
 
-    /* Subject Divider & Title */
-    .subject-group { margin-bottom: 18px; }
-    .subject-group + .subject-group { border-top: 2px solid rgba(255, 255, 255, 0.55); padding-top: 18px; margin-top: 20px; }
+    /* Subject Separator & Title */
+    .subject-group { margin-bottom: 20px; padding-top: 18px; border-top: 2px solid rgba(255, 255, 255, 0.55); }
+    .subject-group:first-child { padding-top: 0; border-top: none; }
+    .subject-group:last-child { margin-bottom: 0; }
     .subject-title { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 
     .assign-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .assign-card:last-child { margin-bottom: 0; }
     .assign-topic { font-size: 12px; color: #38bdf8; font-weight: 500; }
-    .assign-title { font-size: 16px; font-weight: 600; margin: 4px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .assign-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0; }
+    .assign-title { font-size: 16px; font-weight: 600; }
     .assign-desc { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
     .assign-meta { font-size: 12px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
     /* Pills */
-    .pill { background: rgba(52, 211, 153, 0.12); color: var(--accent); padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
-    .pill-normal { background: rgba(52, 211, 153, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; }
-    .pill-important { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; }
-    .pill-urgent { background: rgba(248, 113, 113, 0.18); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.4); padding: 2px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+    .pill { background: rgba(52, 211, 153, 0.12); color: var(--accent); border: 1px solid rgba(52, 211, 153, 0.28); padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; }
+    .pill-normal { background: rgba(52, 211, 153, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
+    .pill-important { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4); }
+    .pill-urgent { background: rgba(248, 113, 113, 0.16); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); }
+    .pill-latest { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); margin-left: 8px; }
 
     /* Grid Form */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
@@ -136,7 +136,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- Topbar -->
     <div class="topbar">
       <div class="brand">
         <div class="logo">✦</div>
@@ -154,7 +153,6 @@
       </div>
     </div>
 
-    <!-- โปรไฟล์ส่วนตัว -->
     <div class="profile-banner" id="profileBanner" style="display:none;">
       <div class="profile-info">
         <div class="avatar" id="profileAvatar">U</div>
@@ -172,14 +170,12 @@
       </div>
     </div>
 
-    <!-- Hero -->
     <div class="hero">
-      <div class="hero-tag">STUDENT TRACKER / 2026</div>
+      <div class="hero-tag">STUDENT TRACKER / 2569</div>
       <h1>ส่งงานให้ครบ เห็นสถานะได้ในพริบตา</h1>
       <p>เข้าสู่ระบบด้วยอีเมล ตั้งชื่อโปรไฟล์ของคุณ แล้วกดยืนยันเสร็จงานได้ทันที</p>
     </div>
 
-    <!-- Stats -->
     <div class="stats">
       <div class="stat-card">
         <div class="stat-label">รายวิชา</div>
@@ -198,7 +194,6 @@
       </div>
     </div>
 
-    <!-- Tabs -->
     <div class="tabs">
       <button class="tab active" data-tab="list">รายการการบ้าน</button>
       <button class="tab" data-tab="propose">เสนอการบ้าน</button>
@@ -207,7 +202,6 @@
       <button class="tab hidden admin-only" data-tab="approve">อนุมัติงาน <span id="propCountBadge"></span></button>
     </div>
 
-    <!-- Tab 1: รายการการบ้าน -->
     <div class="section active" id="tab-list">
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
@@ -229,7 +223,6 @@
       </div>
     </div>
 
-    <!-- Tab 2: เสนอการบ้าน -->
     <div class="section" id="tab-propose">
       <div class="panel">
         <h3 style="margin-top:0;">เสนอการบ้านใหม่</h3>
@@ -276,7 +269,6 @@
       </div>
     </div>
 
-    <!-- Tab 3: ภาพรวมรายบุคคล (Admin Only) -->
     <div class="section" id="tab-overview">
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
@@ -307,7 +299,6 @@
       </div>
     </div>
 
-    <!-- Tab 4: จัดการการบ้าน (Admin Only) -->
     <div class="section" id="tab-manage">
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -321,7 +312,6 @@
       </div>
     </div>
 
-    <!-- Tab 5: อนุมัติงาน (Admin Only) -->
     <div class="section" id="tab-approve">
       <div class="panel">
         <h3 style="margin-top:0;">รายการเสนอการบ้านที่รออนุมัติ</h3>
@@ -330,7 +320,6 @@
     </div>
   </div>
 
-  <!-- Modal: เข้าสู่ระบบ -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal">
       <div class="modal-head">
@@ -343,13 +332,12 @@
       </div>
       <div class="form-group">
         <label>Google Apps Script Web App URL</label>
-        <input type="text" id="apiUrlInput" />
+        <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
       <button class="btn btn-primary" style="width:100%; justify-content:center;" id="saveLoginBtn">เข้าสู่ระบบ</button>
     </div>
   </div>
 
-  <!-- Modal: ตั้งค่าชื่อโปรไฟล์ -->
   <div class="modal-backdrop" id="profileModal">
     <div class="modal">
       <div class="modal-head">
@@ -359,14 +347,13 @@
       <p style="font-size:13px; color:var(--muted); margin-top:0;">ตั้งชื่อที่ต้องการแสดงสำหรับอีเมล <strong id="modalProfileEmail" style="color:var(--text);"></strong></p>
       <div class="form-group">
         <label>พิมพ์ชื่อที่ต้องการตั้งเอง หรือเลือกจากรายชื่อแนะนำ *</label>
-        <input type="text" id="profileNameInput" list="studentDatalist" placeholder="พิมพ์ชื่อ-สกุล หรือชื่อเล่นของคุณ" />
+        <input type="text" id="profileNameInput" list="studentDatalist" placeholder="พิมพ์ชื่อ-สกุล หรือชื่อเล่นของคุณ..." autocomplete="off" />
         <datalist id="studentDatalist"></datalist>
       </div>
       <button class="btn btn-primary" style="width:100%; justify-content:center;" id="saveProfileBtn">บันทึกข้อมูลโปรไฟล์</button>
     </div>
   </div>
 
-  <!-- Modal: เพิ่ม/แก้ไขการบ้าน (Admin) -->
   <div class="modal-backdrop" id="assignmentModal">
     <div class="modal">
       <div class="modal-head">
@@ -413,20 +400,31 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    // วางลิงก์ Google Apps Script Web App URL ล่าสุดของคุณตรงนี้
     const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbxAj-vobfbGiC2_WCDMIK4KG_zo5vaighcWvnyDvkSoJSnKGxnaVK2PwTjw_HpBkVwNvQ/exec";
     
-    let apiUrl = localStorage.getItem("assignmentApiUrl") || DEFAULT_API_URL;
-    let userEmail = localStorage.getItem("assignmentUserEmail") || "";
-    let linkedName = localStorage.getItem("assignmentLinkedName") || "";
+    let apiUrl = (localStorage.getItem("assignmentApiUrl") || DEFAULT_API_URL).trim();
+    let userEmail = (localStorage.getItem("assignmentUserEmail") || "").trim().toLowerCase();
+    let linkedName = (localStorage.getItem("assignmentLinkedName") || "").trim();
     let isAdmin = false;
     let students = [];
     let assignments = [];
     let statuses = {};
     let submissionDetails = {};
     let proposals = [];
+    let openMonths = new Set();
+    let openWeeks = new Set();
+    let initializedAccordions = false;
 
-    const THAI_MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
-    const THAI_MONTHS_SHORT = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+    const THAI_MONTHS = [
+      "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+      "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+    ];
+    const THAI_MONTHS_SHORT = [
+      "ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.",
+      "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."
+    ];
+
     const $ = id => document.getElementById(id);
 
     function toast(msg) {
@@ -440,15 +438,55 @@
     function openModal(id) { $(id).classList.add("open"); }
     function closeModal(id) { $(id).classList.remove("open"); }
 
+    // แปลงวันที่เป็นรูปแบบมาตรฐาน YYYY-MM-DD (ค.ศ. สำหรับคำนวณ)
+    function parseDueDate(dueStr) {
+      if (!dueStr) return null;
+      const s = String(dueStr).trim().split("T")[0];
+      const parts = s.split("-");
+      if (parts.length !== 3) return null;
+      let y = parseInt(parts[0], 10);
+      if (y > 2400) y -= 543; // กรณีเก็บเป็น พ.ศ. มา ให้แปลงเป็น ค.ศ. เพื่อคำนวณปฏิทิน
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
+      if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
+      return new Date(y, m, d);
+    }
+
+    // แสดงวันที่เป็นภาษาไทย ปี พ.ศ. (เช่น 5 ธ.ค. 2569)
+    function formatThaiDateBE(dueStr) {
+      const dt = parseDueDate(dueStr);
+      if (!dt) return "ไม่ระบุ";
+      const day = dt.getDate();
+      const month = THAI_MONTHS_SHORT[dt.getMonth()];
+      const yearBE = dt.getFullYear() + 543;
+      return `${day} ${month} ${yearBE}`;
+    }
+
+    // แปลงวันที่สำหรับ input[type="date"] (YYYY-MM-DD ค.ศ.)
+    function formatInputDate(dueStr) {
+      const dt = parseDueDate(dueStr);
+      if (!dt) return "";
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
     function callApi(action, params = {}) {
       return new Promise((resolve, reject) => {
-        if (!apiUrl) return reject(new Error("กรุณาระบุ Web App URL"));
-        const cbName = "cb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
-        const query = new URLSearchParams({ action, email: userEmail, callback: cbName, ...params });
+        if (!apiUrl || !apiUrl.startsWith("http")) {
+          return reject(new Error("กรุณากดปุ่ม 'เข้าสู่ระบบ' และใส่ลิงก์ Google Apps Script Web App URL ที่ถูกต้อง"));
+        }
+        const cbName = "cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const cleanParams = { action, email: userEmail, callback: cbName };
+        for (const [k, v] of Object.entries(params)) {
+          if (v !== undefined && v !== null) cleanParams[k] = String(v);
+        }
+        const query = new URLSearchParams(cleanParams);
         const script = document.createElement("script");
         const timer = setTimeout(() => {
           cleanup();
-          reject(new Error("หมดเวลาการเชื่อมต่อ (Timeout)"));
+          reject(new Error("หมดเวลาการเชื่อมต่อ (Timeout) กรุณาตรวจสอบลิงก์ Web App URL"));
         }, 15000);
 
         function cleanup() {
@@ -465,7 +503,7 @@
 
         script.onerror = () => {
           cleanup();
-          reject(new Error("ไม่สามารถเชื่อมต่อ URL ของ Google Apps Script ได้"));
+          reject(new Error("ไม่สามารถเชื่อมต่อ Google Sheets ได้ กรุณาอัปเดต Web App URL ล่าสุดในปุ่ม 'เข้าสู่ระบบ'"));
         };
 
         script.src = apiUrl + (apiUrl.includes("?") ? "&" : "?") + query.toString();
@@ -493,14 +531,14 @@
         $("connDot").className = "dot ok";
         if (userEmail) {
           $("connText").textContent = "เชื่อมต่อแล้ว";
-          $("loginBtn").textContent = "⚙ เปลี่ยนบัญชี";
+          $("loginBtn").textContent = "⚙ เปลี่ยนบัญชี / ตั้งค่า URL";
           $("profileBanner").style.display = "flex";
           $("profileEmailDisplay").textContent = userEmail;
           $("profileNameDisplay").textContent = linkedName || "ยังไม่ได้ตั้งชื่อโปรไฟล์ (กดปุ่มด้านขวาเพื่อตั้งค่า)";
-          $("profileAvatar").textContent = (linkedName || userEmail)[0].toUpperCase();
+          $("profileAvatar").textContent = (linkedName || userEmail).charAt(0).toUpperCase();
           $("profileRoleTag").textContent = isAdmin ? "แอดมิน (Admin)" : "นักศึกษา";
         } else {
-          $("connText").textContent = "ยังไม่เข้าสู่ระบบ";
+          $("connText").textContent = "เชื่อมต่อแล้ว (ยังไม่เข้าสู่ระบบ)";
           $("loginBtn").textContent = "⚙ เข้าสู่ระบบ";
           $("profileBanner").style.display = "none";
         }
@@ -510,8 +548,19 @@
       } catch (err) {
         $("connDot").className = "dot err";
         $("connText").textContent = "เชื่อมต่อไม่สำเร็จ";
+        $("assignmentListContainer").innerHTML = `
+          <div style="text-align:center; padding:24px; color:var(--danger);">
+            <p style="margin-bottom:12px;">⚠️ ${err.message}</p>
+            <button class="btn btn-primary btn-sm" onclick="openLoginWithUrl()">⚙ ตั้งค่า Web App URL ใหม่</button>
+          </div>`;
         toast(err.message);
       }
+    }
+
+    function openLoginWithUrl() {
+      $("userEmailInput").value = userEmail;
+      $("apiUrlInput").value = apiUrl;
+      openModal("loginModal");
     }
 
     function updateRoleUI() {
@@ -539,59 +588,88 @@
 
     function getPriorityBadge(priority) {
       const p = String(priority || "ปกติ").trim();
-      if (p === "เร่งด่วน" || p === "เร่งด่วนมาก") return `<span class="pill-urgent">${p}</span>`;
-      if (p === "สำคัญ") return `<span class="pill-important">${p}</span>`;
-      return `<span class="pill-normal">ปกติ</span>`;
+      if (p === "เร่งด่วน") return `<span class="pill pill-urgent">เร่งด่วน</span>`;
+      if (p === "สำคัญ") return `<span class="pill pill-important">สำคัญ</span>`;
+      return `<span class="pill pill-normal">ปกติ</span>`;
     }
 
-    function getCalendarWeekInfo(dateObj) {
-      const year = dateObj.getFullYear();
-      const month = dateObj.getMonth();
-      const day = dateObj.getDate();
-      const lastDay = new Date(year, month + 1, 0).getDate();
-
-      let weekNum = 1;
-      let weekStart = 1;
-      for (let d = 1; d <= day; d++) {
-        if (d > 1 && new Date(year, month, d).getDay() === 1) {
-          weekNum++;
-          weekStart = d;
-        }
+    // คำนวณสัปดาห์ตามปฏิทินจริง (นับวันจันทร์เป็นวันแรกของสัปดาห์: จันทร์ - อาทิตย์)
+    function getCalendarWeekInfo(dueStr) {
+      const dt = parseDueDate(dueStr);
+      if (!dt) {
+        return {
+          monthKey: "0000-00",
+          monthLabel: "ไม่ระบุกำหนดส่ง",
+          weekNum: 0,
+          weekKey: "0000-00-W0",
+          weekLabel: "ไม่ระบุสัปดาห์",
+          timestamp: 0
+        };
       }
-      let weekEnd = weekStart;
-      while (weekEnd < lastDay && new Date(year, month, weekEnd).getDay() !== 0) {
-        weekEnd++;
-      }
+      const year = dt.getFullYear();
+      const month = dt.getMonth();
+      const day = dt.getDate();
 
-      const monthShort = THAI_MONTHS_SHORT[month];
-      const rangeText = weekStart === weekEnd ? `${weekStart} ${monthShort}` : `${weekStart} - ${weekEnd} ${monthShort}`;
-      return {
-        weekKey: `W${weekNum}`,
-        weekLabel: `สัปดาห์ที่ ${weekNum} (${rangeText})`,
-        weekNum
-      };
+      const firstDayOfMonth = new Date(year, month, 1);
+      const lastDayOfMonth = new Date(year, month + 1, 0).getDate();
+
+      // แปลงวันในสัปดาห์ให้ จันทร์=0, อังคาร=1, ..., อาทิตย์=6
+      const firstMonIdx = (firstDayOfMonth.getDay() + 6) % 7;
+      const weekNum = Math.floor((day + firstMonIdx - 1) / 7) + 1;
+
+      const startDay = Math.max(1, (weekNum - 1) * 7 - firstMonIdx + 1);
+      const endDay = Math.min(lastDayOfMonth, weekNum * 7 - firstMonIdx);
+
+      const mStr = String(month + 1).padStart(2, "0");
+      const yearBE = year + 543;
+      const monthKey = `${year}-${mStr}`;
+      const monthLabel = `${THAI_MONTHS[month]} ${yearBE}`;
+      const weekKey = `${monthKey}-W${weekNum}`;
+      const weekLabel = startDay === endDay
+        ? `สัปดาห์ที่ ${weekNum} (วันที่ ${startDay} ${THAI_MONTHS_SHORT[month]} ${yearBE})`
+        : `สัปดาห์ที่ ${weekNum} (วันที่ ${startDay} – ${endDay} ${THAI_MONTHS_SHORT[month]} ${yearBE})`;
+
+      return { monthKey, monthLabel, weekNum, weekKey, weekLabel, timestamp: dt.getTime() };
     }
+
+    window.toggleMonth = function(mKey) {
+      if (openMonths.has(mKey)) openMonths.delete(mKey);
+      else openMonths.add(mKey);
+      renderAssignmentList();
+    };
+
+    window.toggleWeek = function(wKey) {
+      if (openWeeks.has(wKey)) openWeeks.delete(wKey);
+      else openWeeks.add(wKey);
+      renderAssignmentList();
+    };
+
+    window.toggleAllAccordions = function(expand) {
+      if (!expand) {
+        openMonths.clear();
+        openWeeks.clear();
+      } else {
+        assignments.forEach(a => {
+          const info = getCalendarWeekInfo(a.due);
+          openMonths.add(info.monthKey);
+          openWeeks.add(info.weekKey);
+        });
+      }
+      renderAssignmentList();
+    };
 
     function countSubmittedForAssignment(assignId) {
       const prefix = `${assignId}|`;
       let count = 0;
-      for (const [key, val] of Object.entries(statuses)) {
-        if (key.startsWith(prefix) && val === "submitted") {
-          count++;
-        }
+      for (const [k, val] of Object.entries(statuses)) {
+        if (k.startsWith(prefix) && val === "submitted") count++;
       }
       return count;
     }
 
     function renderAll() {
       const subjects = [...new Set(assignments.map(a => a.subject).filter(Boolean))];
-      const validIds = new Set(assignments.map(a => a.id));
-      let submittedCount = 0;
-      for (const [key, val] of Object.entries(statuses)) {
-        const aId = key.split("|")[0];
-        if (validIds.has(aId) && val === "submitted") submittedCount++;
-      }
-
+      const submittedCount = Object.values(statuses).filter(s => s === "submitted").length;
       $("statSubjects").textContent = subjects.length;
       $("statAssignments").textContent = assignments.length;
       $("statSubmissions").textContent = submittedCount;
@@ -609,7 +687,7 @@
       $("studentDatalist").innerHTML = students.map(st => `<option value="${st}">`).join("");
 
       renderAssignmentList();
-      if (userEmail && isAdmin) {
+      if (isAdmin) {
         renderOverviewTable();
         renderManageList();
         renderProposalList();
@@ -630,103 +708,106 @@
         return;
       }
 
-      const monthGroups = {};
+      const monthMap = {};
       filtered.forEach(a => {
-        let mKey = "0000-00";
-        let mLabel = "ไม่ระบุกำหนดส่ง";
-        let wInfo = { weekKey: "W0", weekLabel: "ไม่ระบุสัปดาห์", weekNum: 0 };
-
-        if (a.due) {
-          const cleanDate = String(a.due).split("T")[0];
-          const parts = cleanDate.split("-");
-          if (parts.length >= 3) {
-            const y = parseInt(parts[0], 10);
-            const m = parseInt(parts[1], 10) - 1;
-            const d = parseInt(parts[2], 10);
-            if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
-              mKey = `${y}-${String(m + 1).padStart(2, "0")}`;
-              mLabel = `${THAI_MONTHS[m]} ${y + 543}`;
-              wInfo = getCalendarWeekInfo(new Date(y, m, d));
-            }
-          }
+        const info = getCalendarWeekInfo(a.due);
+        if (!monthMap[info.monthKey]) {
+          monthMap[info.monthKey] = {
+            monthKey: info.monthKey,
+            monthLabel: info.monthLabel,
+            weeks: {}
+          };
         }
-
-        if (!monthGroups[mKey]) monthGroups[mKey] = { mKey, mLabel, totalCount: 0, weeks: {} };
-        monthGroups[mKey].totalCount++;
-
-        if (!monthGroups[mKey].weeks[wInfo.weekKey]) {
-          monthGroups[mKey].weeks[wInfo.weekKey] = { ...wInfo, count: 0, items: [] };
+        if (!monthMap[info.monthKey].weeks[info.weekKey]) {
+          monthMap[info.monthKey].weeks[info.weekKey] = {
+            weekKey: info.weekKey,
+            weekNum: info.weekNum,
+            weekLabel: info.weekLabel,
+            items: []
+          };
         }
-        monthGroups[mKey].weeks[wInfo.weekKey].count++;
-        monthGroups[mKey].weeks[wInfo.weekKey].items.push(a);
+        monthMap[info.monthKey].weeks[info.weekKey].items.push({ ...a, _ts: info.timestamp });
       });
 
-      const sortedMonths = Object.values(monthGroups).sort((a, b) => b.mKey.localeCompare(a.mKey));
+      // เรียงเดือนจากใหม่ไปเก่า (เดือนล่าสุดอยู่บนสุด)
+      const sortedMonths = Object.values(monthMap).sort((a, b) => b.monthKey.localeCompare(a.monthKey));
+
+      // เปิดเดือนล่าสุดและสัปดาห์ทั้งหมดในเดือนล่าสุดเป็นค่าเริ่มต้น
+      if (!initializedAccordions && sortedMonths.length > 0) {
+        const latestM = sortedMonths[0];
+        openMonths.add(latestM.monthKey);
+        Object.keys(latestM.weeks).forEach(wk => openWeeks.add(wk));
+        initializedAccordions = true;
+      }
 
       let html = "";
-      sortedMonths.forEach((mGroup, idx) => {
-        const isLatest = idx === 0;
-        const collapsedClass = isLatest ? "" : "collapsed";
-        const latestTag = isLatest ? `<span class="latest-badge">เดือนล่าสุด</span>` : "";
+      sortedMonths.forEach((mObj, idx) => {
+        const isMonthOpen = openMonths.has(mObj.monthKey) || !!q;
+        // เรียงสัปดาห์จากหลังไปหน้า (สัปดาห์ล่าสุดอยู่บนสุด, สัปดาห์แรกๆ อยู่ล่างสุด)
+        const sortedWeeks = Object.values(mObj.weeks).sort((a, b) => b.weekNum - a.weekNum);
+        const totalInMonth = sortedWeeks.reduce((sum, w) => sum + w.items.length, 0);
 
         html += `
-          <div class="month-box ${collapsedClass}">
-            <div class="month-header" onclick="this.parentElement.classList.toggle('collapsed')">
-              <div class="month-title-wrap">
-                <span class="arrow-m">▼</span>
-                <span>📅 ${mGroup.mLabel}</span>
-                ${latestTag}
+          <div class="month-box">
+            <button type="button" class="month-header" onclick="toggleMonth('${mObj.monthKey}')">
+              <div>
+                <span>${isMonthOpen ? "▼" : "▶"} 🗓️ เดือน${mObj.monthLabel}</span>
+                ${idx === 0 ? '<span class="pill pill-latest">เดือนล่าสุด</span>' : ''}
               </div>
-              <span style="font-size:13px; color:var(--muted);">${mGroup.totalCount} รายการ</span>
-            </div>
-            <div class="month-body">`;
+              <span class="pill">${totalInMonth} งาน</span>
+            </button>
+            <div class="month-body ${isMonthOpen ? "" : "collapsed"}">`;
 
-        const sortedWeeks = Object.values(mGroup.weeks).sort((a, b) => a.weekNum - b.weekNum);
-        sortedWeeks.forEach(wGroup => {
+        sortedWeeks.forEach(wObj => {
+          const isWeekOpen = openWeeks.has(wObj.weekKey) || !!q;
           html += `
             <div class="week-box">
-              <div class="week-header" onclick="this.parentElement.classList.toggle('collapsed')">
-                <span><span class="arrow-w">▼</span> ${wGroup.weekLabel}</span>
-                <span style="font-size:12px; color:var(--muted);">${wGroup.count} งาน</span>
-              </div>
-              <div class="week-body">`;
+              <button type="button" class="week-header" onclick="toggleWeek('${wObj.weekKey}')">
+                <span>${isWeekOpen ? "▼" : "▶"} 📌 ${wObj.weekLabel}</span>
+                <span class="pill">${wObj.items.length} งาน</span>
+              </button>
+              <div class="week-body ${isWeekOpen ? "" : "collapsed"}">`;
 
-          const subjectGrouped = {};
-          wGroup.items.forEach(a => {
-            const sub = a.subject || "ทั่วไป";
-            if (!subjectGrouped[sub]) subjectGrouped[sub] = [];
-            subjectGrouped[sub].push(a);
+          // จัดกลุ่มตามรายวิชาภายในสัปดาห์
+          const subjectGroups = {};
+          wObj.items.forEach(item => {
+            const sub = item.subject || "ทั่วไป";
+            if (!subjectGroups[sub]) subjectGroups[sub] = [];
+            subjectGroups[sub].push(item);
           });
 
-          for (const [sub, list] of Object.entries(subjectGrouped)) {
+          for (const [sub, list] of Object.entries(subjectGroups)) {
+            // เรียงวันที่ภายในวิชาจากมากไปน้อย (วันที่หลังสุดอยู่บน, วันที่ 1 อยู่ล่างสุด)
+            list.sort((a, b) => b._ts - a._ts);
+
             html += `<div class="subject-group"><div class="subject-title">📘 ${sub}</div>`;
             list.forEach(a => {
               const doneCount = countSubmittedForAssignment(a.id);
-              const dueText = a.due ? String(a.due).split("T")[0] : "ไม่ระบุ";
+              const dueTextBE = formatThaiDateBE(a.due);
               const isMyWorkDone = linkedName && statuses[`${a.id}|${linkedName}`] === "submitted";
 
               let actionBtnHtml = "";
               if (!userEmail) {
-                actionBtnHtml = `<button class="btn btn-sm" onclick="openModal('loginModal')">เข้าสู่ระบบเพื่อส่งงาน</button>`;
+                actionBtnHtml = `<button class="btn btn-sm" onclick="openLoginWithUrl()">เข้าสู่ระบบเพื่อส่งงาน</button>`;
               } else if (!linkedName) {
-                actionBtnHtml = `<button class="btn btn-sm" onclick="openProfileModal()">ตั้งชื่อเพื่อกดส่งงาน</button>`;
+                actionBtnHtml = `<button class="btn btn-sm" onclick="openProfileModal()">ตั้งชื่อโปรไฟล์เพื่อส่งงาน</button>`;
               } else if (isMyWorkDone) {
-                actionBtnHtml = `<button class="btn btn-done btn-sm" disabled>✓ ส่งงานนี้แล้ว (${linkedName})</button>`;
+                actionBtnHtml = `<button class="btn btn-done-locked btn-sm" disabled>✓ ส่งงานนี้แล้ว (${linkedName})</button>`;
               } else {
-                actionBtnHtml = `<button class="btn btn-primary btn-sm" onclick="submitMyWork('${a.id}')">กดเสร็จงาน</button>`;
+                actionBtnHtml = `<button class="btn btn-primary btn-sm" onclick="confirmCompleteWork('${a.id}')">กดเสร็จงาน</button>`;
               }
 
               html += `
                 <div class="assign-card">
                   <div style="flex:1; min-width:240px;">
                     <div class="assign-topic">${a.topic || "ทั่วไป"}</div>
-                    <div class="assign-title">
-                      <span>${a.title}</span>
+                    <div class="assign-title-row">
+                      <span class="assign-title">${a.title}</span>
                       ${getPriorityBadge(a.priority)}
                     </div>
                     <div class="assign-desc">${a.description || "-"}</div>
                     <div class="assign-meta">
-                      <span>📅 กำหนดส่ง: ${dueText}</span>
+                      <span>📅 กำหนดส่ง: ${dueTextBE}</span>
                       <span class="pill">ส่งแล้ว ${doneCount} คน</span>
                     </div>
                   </div>
@@ -745,36 +826,25 @@
       $("assignmentListContainer").innerHTML = html;
     }
 
-    window.toggleAllAccordions = function(expand) {
-      document.querySelectorAll(".month-box, .week-box").forEach(box => {
-        if (expand) box.classList.remove("collapsed");
-        else box.classList.add("collapsed");
-      });
-    };
-
-    window.submitMyWork = async function(assignmentId) {
+    window.confirmCompleteWork = async function(assignmentId) {
       if (!userEmail || !linkedName) return openProfileModal();
-      const key = `${assignmentId}|${linkedName}`;
-      if (statuses[key] === "submitted") return;
-
-      if (!confirm(`ยืนยันว่า "${linkedName}" ทำการบ้านนี้เสร็จเรียบร้อยแล้วใช่หรือไม่?
-(เมื่อกดยืนยันแล้วจะไม่สามารถกดยกเลิกเองได้)`)) {
-        return;
-      }
+      if (statuses[`${assignmentId}|${linkedName}`] === "submitted") return;
+      if (!confirm(`ยืนยันว่า "${linkedName}" ทำงานนี้เสร็จเรียบร้อยแล้ว?
+(เมื่อยืนยันแล้วจะไม่สามารถกดยกเลิกเองได้)`)) return;
 
       try {
         await callApi("setStatus", { assignmentId, studentName: linkedName, status: "submitted" });
-        statuses[key] = "submitted";
-        submissionDetails[key] = { status: "submitted", updatedBy: userEmail };
+        statuses[`${assignmentId}|${linkedName}`] = "submitted";
+        submissionDetails[`${assignmentId}|${linkedName}`] = { status: "submitted", updatedBy: userEmail };
         renderAll();
-        toast(`บันทึกการส่งงานของ "${linkedName}" เรียบร้อยแล้ว`);
+        toast(`บันทึกว่า "${linkedName}" ส่งงานเรียบร้อยแล้ว`);
       } catch (err) {
         toast(err.message);
       }
     };
 
     window.openProfileModal = function() {
-      if (!userEmail) return openModal("loginModal");
+      if (!userEmail) return openLoginWithUrl();
       $("modalProfileEmail").textContent = userEmail;
       $("profileNameInput").value = linkedName || "";
       openModal("profileModal");
@@ -814,15 +884,15 @@
     function renderOverviewTable() {
       const fSub = $("ovFilterSubject").value;
       const q = $("ovSearch").value.toLowerCase().trim();
+      const allNamesSet = new Set(students);
+      Object.keys(statuses).forEach(k => {
+        const parts = k.split("|");
+        if (parts[1]) allNamesSet.add(parts[1]);
+      });
+      const allNames = [...allNamesSet];
+
       let html = "";
-
-      const allNames = new Set(students);
-      for (const key of Object.keys(statuses)) {
-        const stName = key.split("|")[1];
-        if (stName) allNames.add(stName);
-      }
-
-      [...allNames].forEach(st => {
+      allNames.forEach(st => {
         assignments.forEach(a => {
           if (fSub && a.subject !== fSub) return;
           if (q && !(`${st} ${a.title} ${a.subject}`.toLowerCase().includes(q))) return;
@@ -836,7 +906,7 @@
               <td>${isDone ? '<span class="pill">ส่งแล้ว</span>' : '<span style="color:var(--muted);">ยังไม่ส่ง</span>'}</td>
               <td><small style="color:var(--muted);">${detail.updatedBy || "-"}</small></td>
               <td>
-                <button class="btn btn-sm" onclick="toggleAdminStatus('${a.id}', '${st.replace(/'/g, "\\'")}', '${isDone ? "pending" : "submitted"}')">
+                <button class="btn btn-sm" onclick="toggleAdminStatus('${a.id}', '${st.replace(/'/g, "\'")}', '${isDone ? "pending" : "submitted"}')">
                   ${isDone ? "ยกเลิกการส่ง" : "ติ๊กส่งแล้ว"}
                 </button>
               </td>
@@ -868,11 +938,12 @@
         <div class="assign-card">
           <div>
             <div class="assign-topic">${a.subject} • ${a.topic || "ทั่วไป"}</div>
-            <div class="assign-title">
-              <span>${a.title}</span>
+            <div class="assign-title-row">
+              <span class="assign-title">${a.title}</span>
               ${getPriorityBadge(a.priority)}
             </div>
             <div class="assign-desc">${a.description || "-"}</div>
+            <div class="assign-meta"><span>📅 กำหนดส่ง: ${formatThaiDateBE(a.due)}</span></div>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-sm" onclick="openEditAssign('${a.id}')">แก้ไข</button>
@@ -899,7 +970,7 @@
       $("fTopic").value = a.topic || "";
       $("fTitle").value = a.title || "";
       $("fDescription").value = a.description || "";
-      $("fDue").value = a.due ? String(a.due).split("T")[0] : "";
+      $("fDue").value = formatInputDate(a.due);
       $("fPriority").value = a.priority || "ปกติ";
       openModal("assignmentModal");
     };
@@ -967,12 +1038,15 @@
         <div class="assign-card">
           <div>
             <div class="assign-topic">${p.subject} • ${p.topic || "ทั่วไป"}</div>
-            <div class="assign-title">
-              <span>${p.title}</span>
+            <div class="assign-title-row">
+              <span class="assign-title">${p.title}</span>
               ${getPriorityBadge(p.priority)}
             </div>
             <div class="assign-desc">${p.description || "-"}</div>
-            <div class="assign-meta"><span>ผู้เสนอ: ${p.proposer || "ไม่ระบุ"}</span></div>
+            <div class="assign-meta">
+              <span>📅 กำหนดส่ง: ${formatThaiDateBE(p.due)}</span>
+              <span>ผู้เสนอ: ${p.proposer || "ไม่ระบุ"}</span>
+            </div>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-primary btn-sm" onclick="handleProposal('approveProposal', '${p.id}')">✓ อนุมัติ</button>
@@ -994,18 +1068,18 @@
 
     // Export CSV
     $("exportBtn").onclick = () => {
-      const rows = [["นักศึกษา", "วิชา", "การบ้าน", "ความสำคัญ", "สถานะ", "อีเมลผู้ยืนยัน"]];
-      const allNames = new Set(students);
-      for (const key of Object.keys(statuses)) {
-        const stName = key.split("|")[1];
-        if (stName) allNames.add(stName);
-      }
-      [...allNames].forEach(st => {
+      const rows = [["นักศึกษา", "วิชา", "การบ้าน", "สถานะ", "อีเมลผู้ยืนยัน"]];
+      const allNamesSet = new Set(students);
+      Object.keys(statuses).forEach(k => {
+        const parts = k.split("|");
+        if (parts[1]) allNamesSet.add(parts[1]);
+      });
+      [...allNamesSet].forEach(st => {
         assignments.forEach(a => {
           const key = `${a.id}|${st}`;
           const isDone = statuses[key] === "submitted";
           const detail = submissionDetails[key] || {};
-          rows.push([st, a.subject, a.title, a.priority || "ปกติ", isDone ? "ส่งแล้ว" : "ยังไม่ส่ง", detail.updatedBy || "-"]);
+          rows.push([st, a.subject, a.title, isDone ? "ส่งแล้ว" : "ยังไม่ส่ง", detail.updatedBy || "-"]);
         });
       });
       const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
@@ -1019,16 +1093,12 @@
     };
 
     // Events
-    $("loginBtn").onclick = () => {
-      $("apiUrlInput").value = apiUrl;
-      $("userEmailInput").value = userEmail;
-      openModal("loginModal");
-    };
+    $("loginBtn").onclick = openLoginWithUrl;
 
     $("saveLoginBtn").onclick = async () => {
-      const newUrl = $("apiUrlInput").value.trim();
       const newEmail = $("userEmailInput").value.trim().toLowerCase();
-      if (!newUrl) return toast("กรุณากรอก Web App URL");
+      const newUrl = $("apiUrlInput").value.trim();
+      if (!newUrl || !newUrl.startsWith("http")) return toast("กรุณากรอก Google Apps Script Web App URL ให้ถูกต้อง");
       if (!newEmail || !newEmail.includes("@")) return toast("กรุณากรอกอีเมลให้ถูกต้อง");
       
       apiUrl = newUrl;
