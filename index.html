@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ส่งงาน — Nursing Assignment Hub</title>
+  <title>NWVH อันตราย ห้ามกด เดี๋ยวนอนไม่หลับนะ</title>
+  <meta name="description" content="NWVH อันตราย ห้ามกด เดี๋ยวนอนไม่หลับนะ">
+  <meta property="og:title" content="NWVH อันตราย ห้ามกด เดี๋ยวนอนไม่หลับนะ">
+  <meta property="og:description" content="NWVH อันตราย ห้ามกด เดี๋ยวนอนไม่หลับนะ">
+  <meta name="twitter:title" content="NWVH อันตราย ห้ามกด เดี๋ยวนอนไม่หลับนะ">
+  <meta name="twitter:description" content="NWVH อันตราย ห้ามกด เดี๋ยวนอนไม่หลับนะ">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M15 27 12 13l13 8c4-2 10-2 14 0l13-8-3 15c3 4 4 10 1 15-4 7-13 10-22 10S11 49 10 42c-1-5 1-11 5-15Z' fill='%2334d399'/%3E%3Cpath d='M23 36h6m6 0h6M28 44c3 2 5 2 8 0' stroke='%23080d1a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M19 31q3-4 6 0m14 0q3-4 6 0' fill='none' stroke='%23080d1a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M47 48q5 2 6 6' fill='none' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,9 +32,25 @@
     /* Topbar */
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .logo { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #10b981, #0ea5e9); display: grid; place-items: center; font-weight: 700; color: #042f2e; font-size: 20px; }
+    .logo { width: 50px; height: 50px; border-radius: 15px; background: radial-gradient(circle at 35% 25%, #6ee7b7 0 8%, transparent 9%), linear-gradient(135deg, #10b981, #0ea5e9); display: grid; place-items: center; font-weight: 700; color: #042f2e; font-size: 0; position:relative; box-shadow:0 8px 22px rgba(14,165,233,.2); overflow:hidden; }
+    .logo::before { content:'✦'; color:#062e3a; text-shadow:10px -8px 0 rgba(255,255,255,.65), -9px 9px 0 rgba(255,255,255,.45); transform:rotate(-10deg); }
+    .logo::after { content:'✧'; position:absolute; right:7px; top:4px; font-size:12px; color:#ecfeff; animation:logoTwinkle 1.7s ease-in-out infinite; }
     .brand-title { font-weight: 700; font-size: 16px; letter-spacing: 0.5px; }
     .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+    .brand-mascot { display:inline-flex; align-items:center; gap:4px; margin-left:9px; font-size:21px; vertical-align:middle; white-space:nowrap; }
+    .brand-cat { display:inline-block; animation:catRun 1.8s ease-in-out infinite; }
+    .brand-butterfly { display:inline-block; font-size:15px; animation:butterflyFloat 1.8s ease-in-out infinite; }
+    @keyframes catRun { 0%,100% { transform:translateX(0) rotate(0deg); } 45% { transform:translateX(5px) rotate(-5deg); } 70% { transform:translateX(9px) rotate(3deg); } }
+    @keyframes butterflyFloat { 0%,100% { transform:translate(0,2px) rotate(-8deg); } 50% { transform:translate(5px,-7px) rotate(12deg); } }
+    .mascot-extra { display:inline-block; font-size:14px; opacity:.82; animation:mascotDrift 2.8s ease-in-out infinite; }
+    .mascot-extra:nth-child(2) { animation-delay:.45s; }
+    .mascot-extra:nth-child(3) { animation-delay:.9s; }
+    .mascot-extra:nth-child(4) { animation-delay:1.3s; }
+    @keyframes mascotDrift { 0%,100% { transform:translateY(2px) scale(1); } 50% { transform:translateY(-5px) scale(1.08); } }
+    @keyframes logoTwinkle { 0%,100% { opacity:.35; transform:scale(.8) rotate(0); } 50% { opacity:1; transform:scale(1.3) rotate(18deg); } }
+    .topbar { position:relative; overflow:hidden; }
+    .topbar::after { content:'✦  ·  ✧  ·  ✦'; position:absolute; right:80px; top:8px; color:rgba(110,231,183,.2); letter-spacing:14px; font-size:13px; pointer-events:none; animation:ambientSparkle 5s ease-in-out infinite; }
+    @keyframes ambientSparkle { 0%,100% { opacity:.25; transform:translateX(0); } 50% { opacity:.75; transform:translateX(-15px); } }
     .status-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .badge-status { background: var(--card); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 13px; display: flex; align-items: center; gap: 8px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warning); }
@@ -141,10 +162,10 @@
     .calendar-day.muted { opacity:.4; }
     .calendar-day.today { border-color:var(--accent); box-shadow:0 0 0 1px rgba(52,211,153,.22); }
     .day-number { font-size:12px; font-weight:700; margin-bottom:5px; }
-    .calendar-event { display:block; border-left:4px solid var(--event-color, var(--accent)); background:color-mix(in srgb, var(--event-color, var(--accent)) 18%, transparent); border-radius:5px; padding:4px 5px; margin:4px 0; font-size:11px; line-height:1.35; }
-    .calendar-event.important { border-color:var(--warning); background:rgba(251,191,36,.12); }
-    .calendar-event.urgent { border-color:var(--danger); background:rgba(248,113,113,.12); }
-    .calendar-event.exam { border-color:#a78bfa; background:rgba(167,139,250,.14); }
+    .calendar-event { display:block; border-left:5px solid var(--event-color, var(--accent)); background:color-mix(in srgb, var(--event-color, var(--accent)) 24%, #0b1222); border-radius:6px; padding:5px 6px; margin:6px 0 9px 0; font-size:11px; line-height:1.35; box-shadow:7px 7px 0 var(--priority-color,rgba(51,65,85,.78)); }
+    .calendar-event.important { border-left-color:var(--event-color, var(--accent)); background:color-mix(in srgb, var(--event-color, var(--accent)) 24%, #0b1222); }
+    .calendar-event.urgent { border-left-color:var(--event-color, var(--accent)); background:color-mix(in srgb, var(--event-color, var(--accent)) 24%, #0b1222); }
+    .calendar-event.exam { border-left-color:var(--event-color,#a78bfa); background:color-mix(in srgb, var(--event-color,#a78bfa) 24%, #0b1222); }
     .calendar-event small { display:block; color:var(--muted); }
     .exam-card { border-left:4px solid #a78bfa; }
     .account-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--border); flex-wrap:wrap; }
@@ -159,7 +180,7 @@
       <div class="brand">
         <div class="logo">✦</div>
         <div>
-          <div class="brand-title">ASSIGNMENT HUB</div>
+          <div class="brand-title">NURSE WORK VERY HARD <span class="brand-mascot" aria-label="แมววิ่งไล่ผีเสื้อ"><span class="brand-cat">🐈</span><span class="brand-butterfly">🦋</span><span class="mascot-extra">🐈‍⬛</span><span class="mascot-extra">🦋</span><span class="mascot-extra">🐱</span><span class="mascot-extra">✦</span></span></div>
           <div class="brand-sub">NURSING STUDENT WORKSPACE</div>
         </div>
       </div>
@@ -445,6 +466,11 @@
     const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbxAj-vobfbGiC2_WCDMIK4KG_zo5vaighcWvnyDvkSoJSnKGxnaVK2PwTjw_HpBkVwNvQ/exec";
     
     let apiUrl = (localStorage.getItem("assignmentApiUrl") || DEFAULT_API_URL).trim();
+    // ป้องกัน URL deployment เก่าหรือค่าค้างในเครื่องทำให้หน้าเว็บเชื่อมต่อไม่ได้
+    if (!apiUrl.startsWith("https://script.google.com/macros/s/")) {
+      apiUrl = DEFAULT_API_URL;
+      localStorage.setItem("assignmentApiUrl", apiUrl);
+    }
     let userEmail = (localStorage.getItem("assignmentUserEmail") || "").trim().toLowerCase();
     let linkedName = (localStorage.getItem("assignmentLinkedName") || "").trim();
     let isAdmin = false;
@@ -455,6 +481,7 @@
     let proposals = [];
     let examProposals = [];
     let subjectColors = {};
+    let examEndTimeOverrides = JSON.parse(localStorage.getItem("examEndTimeOverrides") || "{}");
     const SUBJECT_COLOR_PALETTE = ['#8b5cf6','#06b6d4','#22c55e','#f59e0b','#ef4444','#ec4899','#3b82f6','#14b8a6','#f97316','#a855f7'];
     function subjectColor(subject) { if (subjectColors[subject]) return subjectColors[subject]; let hash=0; for(const ch of String(subject||'')) hash=(hash*31+ch.charCodeAt(0))>>>0; return SUBJECT_COLOR_PALETTE[hash%SUBJECT_COLOR_PALETTE.length]; }
     let accounts = [];
@@ -499,7 +526,14 @@
       }
       if (input && input.previousElementSibling && !input.previousElementSibling.textContent.includes("พ.ศ.")) input.previousElementSibling.textContent += " (dd/mm/yyyy พ.ศ.)";
     });
-    ["eTime", "fExamTime"].forEach(id => {
+    function addOptionalEndTime(startId, endId) {
+      const start=$(startId); if(!start || $(endId)) return;
+      const wrap=document.createElement('div'); wrap.innerHTML=`<label>เวลาสอบเสร็จ (ไม่บังคับ)</label><input type="text" id="${endId}" inputmode="numeric" placeholder="HH:mm" maxlength="5">`;
+      start.parentElement.parentElement.appendChild(wrap);
+    }
+    addOptionalEndTime('eTime','eEndTime');
+    addOptionalEndTime('fExamTime','fExamEndTime');
+    ["eTime", "fExamTime", "eEndTime", "fExamEndTime"].forEach(id => {
       const input = $(id);
       if (!input) return;
       input.type = "text";
@@ -641,7 +675,7 @@
         statuses = data.statuses || {};
         submissionDetails = data.submissionDetails || {};
         proposals = data.proposals || [];
-        if (Array.isArray(data.exams)) exams = data.exams;
+        if (Array.isArray(data.exams)) exams = data.exams.map(e => ({...e, endTime:e.endTime || examEndTimeOverrides[e.id] || ""}));
         examProposals = data.examProposals || [];
         subjectColors = data.subjectColors || {};
         accounts = data.accounts || [];
@@ -818,7 +852,7 @@
       $('examCalendarMonthLabel').textContent=`${['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][m]} ${y+543}`;
       const items=exams.map(e=>({...e,date:formatInputDate(e.date||e.due)})).filter(e=>e.date); let html=['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'].map(x=>`<div class="calendar-weekday">${x}</div>`).join('');
       for(let i=0;i<offset;i++) html+='<div class="calendar-day muted"></div>';
-      for(let d=1;d<=days;d++){const key=calendarKey(new Date(y,m,d)), list=items.filter(x=>x.date===key); html+=`<div class="calendar-day"><div class="day-number">${d}</div>${list.map(x=>`<div class="calendar-event exam"><strong>${x.title}</strong><small>${x.time||'ทั้งวัน'} · ${x.subject||''}</small></div>`).join('')}</div>`;}
+      for(let d=1;d<=days;d++){const key=calendarKey(new Date(y,m,d)), list=items.filter(x=>x.date===key); html+=`<div class="calendar-day"><div class="day-number">${d}</div>${list.map(x=>`<div class="calendar-event exam"><strong>${x.title}</strong><small>${x.time||'ทั้งวัน'}${x.endTime?'–'+x.endTime:''} · ${x.subject||''}</small></div>`).join('')}</div>`;}
       $('examCalendarGrid').innerHTML=`<div class="calendar-grid">${html}</div>`;
     }
     function renderExams() {
@@ -829,12 +863,21 @@
     function renderManageExams() {
       const el=$('manageExamListContainer'); if(!el) return;
       if(!exams.length){el.innerHTML='<p style="color:var(--muted)">ยังไม่มีข้อสอบ</p>';return;}
-      el.innerHTML=exams.map(e=>`<div class="assign-card exam-card"><div><div class="assign-topic" style="border-left:4px solid ${subjectColor(e.subject)};padding-left:8px">${e.subject} · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">${e.description||e.content||'-'}</div><div class="assign-meta">เวลา ${e.time||'ไม่ระบุ'}</div></div><div style="display:flex;gap:8px;align-items:center"><input type="color" value="${subjectColor(e.subject)}" title="เปลี่ยนสีวิชา" data-subject="${e.subject}" onchange="saveSubjectColor(this.dataset.subject,this.value)" style="width:38px;height:32px;padding:2px"><button class="btn btn-sm" onclick="openEditExam('${e.id}')">แก้ไข</button><button class="btn btn-sm btn-danger" onclick="deleteExam('${e.id}')">ลบ</button></div></div>`).join('');
+      el.innerHTML=exams.map(e=>`<div class="assign-card exam-card"><div><div class="assign-topic" style="border-left:4px solid ${subjectColor(e.subject)};padding-left:8px">${e.subject} · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">${e.description||e.content||'-'}</div><div class="assign-meta">เวลา ${e.time||'ไม่ระบุ'}${e.endTime?'–'+e.endTime:''}</div></div><div style="display:flex;gap:8px;align-items:center"><input type="color" value="${subjectColor(e.subject)}" title="เปลี่ยนสีวิชา" data-subject="${e.subject}" onchange="saveSubjectColor(this.dataset.subject,this.value)" style="width:38px;height:32px;padding:2px"><button class="btn btn-sm" onclick="openEditExam('${e.id}')">แก้ไข</button><button class="btn btn-sm btn-danger" onclick="deleteExam('${e.id}')">ลบ</button></div></div>`).join('');
     }
     function applyCalendarSubjectColors() {
       document.querySelectorAll('.calendar-event').forEach(el => {
         const parts=el.textContent.split('·'), subject=(parts[parts.length-1]||'').trim();
         if(subject) el.style.setProperty('--event-color', subjectColor(subject));
+        el.style.setProperty('--priority-color', el.classList.contains('urgent') ? '#ef4444' : el.classList.contains('important') ? '#f59e0b' : '#22c55e');
+        const title=el.querySelector('strong')?.textContent.replace(/^สอบ:\s*/, '').trim();
+        const exam=exams.find(e=>e.title===title);
+        const small=el.querySelector('small');
+        if(exam) {
+          const priority=String(exam.priority||'');
+          el.style.setProperty('--priority-color', priority.includes('เร่ง') ? '#ef4444' : priority.includes('สำคัญ') ? '#f59e0b' : '#22c55e');
+        }
+        if(exam && exam.endTime && small && !small.textContent.includes('–')) small.textContent=small.textContent.replace(exam.time, `${exam.time}–${exam.endTime}`);
       });
     }
     window.saveSubjectColor = async function(subject,color) { try { await callApi('setSubjectColor',{subject,color}); subjectColors[subject]=color; toast('บันทึกสีวิชาแล้ว'); renderAll(); } catch(e) { toast(e.message); } };
@@ -865,7 +908,13 @@
         months[info.monthKey].weeks[info.weekKey].subjects[subject] ||= [];
         months[info.monthKey].weeks[info.weekKey].subjects[subject].push(e);
       });
-      $('examListContainer').innerHTML=Object.values(months).sort((a,b)=>a.timestamp-b.timestamp).map((month,mi)=>`<div class="month-box"><button class="month-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${month.label}</span><span>⌄</span></button><div class="month-body">${Object.values(month.weeks).sort((a,b)=>a.timestamp-b.timestamp).map((week,wi)=>`<div class="week-box"><button class="week-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${week.label}</span><span>⌄</span></button><div class="week-body">${Object.entries(week.subjects).map(([subject,items])=>`<div class="subject-group"><div class="subject-title">📝 ${subject}</div>${items.sort((a,b)=>String(a.date||a.due).localeCompare(String(b.date||b.due))).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}</span></div></div></div>`).join('')}</div>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+      $('examListContainer').innerHTML=Object.values(months).sort((a,b)=>a.timestamp-b.timestamp).map((month,mi)=>`<div class="month-box"><button class="month-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${month.label}</span><span>⌄</span></button><div class="month-body">${Object.values(month.weeks).sort((a,b)=>a.timestamp-b.timestamp).map((week,wi)=>`<div class="week-box"><button class="week-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${week.label}</span><span>⌄</span></button><div class="week-body">${Object.entries(week.subjects).map(([subject,items])=>`<div class="subject-group"><div class="subject-title">📝 ${subject}</div>${items.sort((a,b)=>String(a.date||a.due).localeCompare(String(b.date||b.due))).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}${e.endTime?'–'+e.endTime:''}</span></div></div></div>`).join('')}</div>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+    }
+    function renderExams() {
+      if (!exams.length) { $('examListContainer').innerHTML='<p style="color:var(--muted)">ยังไม่มีข้อสอบที่อนุมัติแล้ว</p>'; return; }
+      const months={};
+      exams.forEach(e=>{const info=getCalendarWeekInfo(e.date||e.due); months[info.monthKey] ||= {label:info.monthLabel,timestamp:info.timestamp,weeks:{}}; months[info.monthKey].weeks[info.weekKey] ||= {label:info.weekLabel,timestamp:info.timestamp,subjects:{}}; const s=e.subject||'ไม่ระบุวิชา'; (months[info.monthKey].weeks[info.weekKey].subjects[s] ||= []).push(e);});
+      $('examListContainer').innerHTML=Object.values(months).sort((a,b)=>b.timestamp-a.timestamp).map(month=>`<div class="month-box"><button class="month-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${month.label}</span><span>⌄</span></button><div class="month-body">${Object.values(month.weeks).sort((a,b)=>b.timestamp-a.timestamp).map(week=>`<div class="week-box"><button class="week-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${week.label}</span><span>⌄</span></button><div class="week-body">${Object.entries(week.subjects).map(([subject,items])=>`<div class="subject-group"><div class="subject-title">📝 ${subject}</div>${items.sort((a,b)=>String(b.date||b.due).localeCompare(String(a.date||a.due))).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}${e.endTime?'–'+e.endTime:''}</span></div></div></div>`).join('')}</div>`).join('')}</div></div>`).join('')}</div></div>`).join('');
     }
     window.deleteAccount=async function(email){
       if(!confirm(`ครั้งที่ 1/3: ต้องการลบบัญชี ${email} หรือไม่?`)) return;
@@ -1230,9 +1279,9 @@
     };
 
     $("openAddExamBtn").onclick = () => { $("examModalTitle").textContent="เพิ่มข้อสอบ"; $("examForm").reset(); $("editExamId").value=""; openModal("examModal"); };
-    window.openEditExam = function(id) { const e=exams.find(x=>x.id===id); if(!e)return; $("examModalTitle").textContent="แก้ไขข้อสอบ"; $("editExamId").value=e.id; $("fExamSubject").value=e.subject||""; $("fExamTopic").value=e.topic||""; $("fExamTitle").value=e.title||""; $("fExamDescription").value=e.description||e.content||""; $("fExamDue").value=formatThaiDateInput(e.date||e.due); $("fExamTime").value=normalizeTimeInput(e.time||""); $("fExamPriority").value=e.priority||"ปกติ"; openModal("examModal"); };
+    window.openEditExam = function(id) { const e=exams.find(x=>x.id===id); if(!e)return; $("examModalTitle").textContent="แก้ไขข้อสอบ"; $("editExamId").value=e.id; $("fExamSubject").value=e.subject||""; $("fExamTopic").value=e.topic||""; $("fExamTitle").value=e.title||""; $("fExamDescription").value=e.description||e.content||""; $("fExamDue").value=formatThaiDateInput(e.date||e.due); $("fExamTime").value=normalizeTimeInput(e.time||""); $("fExamEndTime").value=normalizeTimeInput(e.endTime||""); $("fExamPriority").value=e.priority||"ปกติ"; openModal("examModal"); };
     window.deleteExam = async function(id) { if(!confirm("ครั้งที่ 1/3: ยืนยันการลบข้อสอบนี้หรือไม่?"))return; if(!confirm("ครั้งที่ 2/3: ข้อสอบจะถูกนำออกจากปฏิทิน ยืนยันหรือไม่?"))return; if(!confirm("ครั้งที่ 3/3: ยืนยันการลบถาวรหรือไม่?"))return; try{await callApi("deleteExam",{examId:id});toast("ลบข้อสอบแล้ว");connect();}catch(e){toast(e.message);} };
-    $("examForm").onsubmit = async e => { e.preventDefault(); const due=normalizeThaiDateInput($("fExamDue").value), time=normalizeTimeInput($("fExamTime").value); if(!due)return toast("กรุณากรอกวันสอบเป็น dd/mm/yyyy พ.ศ."); if(!time)return toast("กรุณากรอกเวลาแบบ 24 ชั่วโมง เช่น 13:30"); try{await callApi($("editExamId").value?"updateExam":"addExam",{id:$("editExamId").value,subject:$("fExamSubject").value.trim(),topic:$("fExamTopic").value.trim(),title:$("fExamTitle").value.trim(),description:$("fExamDescription").value.trim(),due,time,priority:$("fExamPriority").value});closeModal("examModal");toast("บันทึกข้อสอบแล้ว");connect();}catch(err){toast(err.message);} };
+    $("examForm").onsubmit = async e => { e.preventDefault(); const due=normalizeThaiDateInput($("fExamDue").value), time=normalizeTimeInput($("fExamTime").value), endTime=normalizeTimeInput($("fExamEndTime").value); if(!due)return toast("กรุณากรอกวันสอบเป็น dd/mm/yyyy พ.ศ."); if(!time)return toast("กรุณากรอกเวลาแบบ 24 ชั่วโมง เช่น 13:30"); if(endTime && endTime < time)return toast("เวลาสอบเสร็จต้องอยู่หลังเวลาเริ่มสอบ"); try{const saved=await callApi($("editExamId").value?"updateExam":"addExam",{id:$("editExamId").value,subject:$("fExamSubject").value.trim(),topic:$("fExamTopic").value.trim(),title:$("fExamTitle").value.trim(),description:$("fExamDescription").value.trim(),due,time,endTime,priority:$("fExamPriority").value}); const savedId=$("editExamId").value||saved.id; if(savedId){if(endTime)examEndTimeOverrides[savedId]=endTime;else delete examEndTimeOverrides[savedId];localStorage.setItem("examEndTimeOverrides",JSON.stringify(examEndTimeOverrides));}closeModal("examModal");toast("บันทึกข้อสอบแล้ว");connect();}catch(err){toast(err.message);} };
 
     // Propose & Approve
     $("examProposalForm").onsubmit = async (e) => {
@@ -1242,7 +1291,9 @@
         if (!examDue) throw new Error("กรุณากรอกวันสอบเป็น dd/mm/yyyy พ.ศ. เช่น 24/12/2569");
         const examTime = normalizeTimeInput($("eTime").value);
         if (!examTime) throw new Error("กรุณากรอกเวลาแบบ 24 ชั่วโมง เช่น 13:30");
-        await callApi("proposeExam", { subject:$("eSubject").value.trim(), topic:$("eTopic").value.trim(), title:$("eTitle").value.trim(), description:$("eDescription").value.trim(), due:examDue, time:examTime, priority:$("ePriority").value, proposer:$("eSubmitter").value.trim() || linkedName || userEmail });
+        const examEndTime = normalizeTimeInput($("eEndTime").value);
+        if (examEndTime && examEndTime < examTime) throw new Error("เวลาสอบเสร็จต้องอยู่หลังเวลาเริ่มสอบ");
+        await callApi("proposeExam", { subject:$("eSubject").value.trim(), topic:$("eTopic").value.trim(), title:$("eTitle").value.trim(), description:$("eDescription").value.trim(), due:examDue, time:examTime, endTime:examEndTime, priority:$("ePriority").value, proposer:$("eSubmitter").value.trim() || linkedName || userEmail });
         $("examProposalForm").reset(); toast("ส่งเสนอข้อสอบแล้ว รอแอดมินอนุมัติ"); connect();
       } catch (err) { toast("ส่งไม่สำเร็จ: " + err.message); }
     };
