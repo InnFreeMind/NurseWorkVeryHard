@@ -110,6 +110,8 @@
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
     .filter-bar { display: grid; grid-template-columns: 240px 1fr; gap: 12px; margin-bottom: 20px; }
     @media (max-width: 640px) { .filter-bar { grid-template-columns: 1fr; } }
+    .overview-filter-bar { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin-bottom:20px; }
+    @media (max-width: 760px) { .overview-filter-bar { grid-template-columns:1fr; } }
 
     /* Month & Week Accordions */
     .month-box { border: 1px solid var(--border); border-radius: 14px; margin-bottom: 16px; overflow: hidden; background: rgba(15, 23, 42, 0.45); }
@@ -343,16 +345,21 @@
           </div>
           <button class="btn btn-sm" id="exportBtn">📥 ส่งออก CSV</button>
         </div>
-        <div class="filter-bar">
-          <select id="ovFilterSubject"><option value="">ทุกวิชา</option></select>
-          <input type="text" id="ovSearch" placeholder="ค้นหาชื่อนักศึกษา หรือชื่อการบ้าน..." />
+        <div class="overview-filter-bar">
+          <input type="text" id="ovStudentSearch" list="ovStudentDatalist" placeholder="นักศึกษา: พิมพ์หรือเลือก..." />
+          <input type="text" id="ovSubjectSearch" list="ovSubjectDatalist" placeholder="วิชา: พิมพ์หรือเลือก..." />
+          <input type="text" id="ovAssignmentSearch" list="ovAssignmentDatalist" placeholder="งาน: พิมพ์หรือเลือก..." />
         </div>
+        <datalist id="ovStudentDatalist"></datalist>
+        <datalist id="ovSubjectDatalist"></datalist>
+        <datalist id="ovAssignmentDatalist"></datalist>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>นักศึกษา</th>
-                <th>วิชา / การบ้าน</th>
+                <th>วิชา</th>
+                <th>งาน</th>
                 <th>สถานะ</th>
                 <th>อีเมลผู้ยืนยัน</th>
                 <th>จัดการ</th>
@@ -366,18 +373,26 @@
 
     <div class="section" id="tab-manage">
       <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
           <div>
             <h3 style="margin:0;">จัดการการบ้าน</h3>
             <small style="color:var(--muted);">เพิ่ม แก้ไข หรือลบรายการการบ้านได้ทันทีโดยไม่ต้องรออนุมัติ</small>
           </div>
-          <button class="btn btn-primary" id="openAddAssignBtn">＋ เพิ่มการบ้าน</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="toggleAllManageAccordions(true)">ขยายทั้งหมด</button>
+            <button class="btn btn-sm" onclick="toggleAllManageAccordions(false)">ย่อทั้งหมด</button>
+            <button class="btn btn-primary" id="openAddAssignBtn">＋ เพิ่มการบ้าน</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <select id="manageFilterSubject"><option value="">ทุกวิชา</option></select>
+          <input type="text" id="manageSearchBox" placeholder="ค้นหาชื่อการบ้านหรือหัวข้อ..." />
         </div>
         <div id="manageListContainer"></div>
       </div>
     </div>
 
-    <div class="section" id="tab-manage-exams"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px"><div><h3 style="margin:0">จัดการวันสอบ</h3><small style="color:var(--muted)">เพิ่ม แก้ไข หรือลบข้อสอบที่ประกาศแล้ว</small></div><button class="btn btn-primary" id="openAddExamBtn">＋ เพิ่มข้อสอบ</button></div><div id="manageExamListContainer"></div></div></div>
+    <div class="section" id="tab-manage-exams"><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px"><div><h3 style="margin:0">จัดการวันสอบ</h3><small style="color:var(--muted)">เพิ่ม แก้ไข หรือลบข้อสอบที่ประกาศแล้ว</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" onclick="toggleAllManageExamAccordions(true)">ขยายทั้งหมด</button><button class="btn btn-sm" onclick="toggleAllManageExamAccordions(false)">ย่อทั้งหมด</button><button class="btn btn-primary" id="openAddExamBtn">＋ เพิ่มข้อสอบ</button></div></div><div class="filter-bar"><select id="manageExamFilterSubject"><option value="">ทุกวิชา</option></select><input type="text" id="manageExamSearchBox" placeholder="ค้นหาชื่อข้อสอบหรือหัวข้อ..."></div><div id="manageExamListContainer"></div></div></div>
 
     <div class="section" id="tab-approve">
       <div class="panel">
@@ -508,6 +523,12 @@
     let openMonths = new Set();
     let openWeeks = new Set();
     let initializedAccordions = false;
+    let manageOpenMonths = new Set();
+    let manageOpenWeeks = new Set();
+    let initializedManageAccordions = false;
+    let manageExamOpenMonths = new Set();
+    let manageExamOpenWeeks = new Set();
+    let initializedManageExamAccordions = false;
 
     const THAI_MONTHS = [
       "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
@@ -624,6 +645,16 @@
       const hour = Number(m[1]);
       if (hour < 0 || hour > 23) return '';
       return `${String(hour).padStart(2, '0')}:${m[2]}`;
+    }
+
+    function examStartMinutes(value) {
+      const match = String(value || '').match(/(\d{1,2}):([0-5]\d)/);
+      return match ? Number(match[1]) * 60 + Number(match[2]) : 24 * 60 + 1;
+    }
+
+    function compareExamDateTime(a, b, direction = 1) {
+      const dateCompare = String(a.date || a.due || '').localeCompare(String(b.date || b.due || ''));
+      return dateCompare * direction || examStartMinutes(a.time) - examStartMinutes(b.time);
     }
 
     function callApi(action, params = {}) {
@@ -827,6 +858,58 @@
       renderAssignmentList();
     };
 
+    window.toggleManageMonth = function(mKey) {
+      if (manageOpenMonths.has(mKey)) manageOpenMonths.delete(mKey);
+      else manageOpenMonths.add(mKey);
+      renderManageList();
+    };
+
+    window.toggleManageWeek = function(wKey) {
+      if (manageOpenWeeks.has(wKey)) manageOpenWeeks.delete(wKey);
+      else manageOpenWeeks.add(wKey);
+      renderManageList();
+    };
+
+    window.toggleAllManageAccordions = function(expand) {
+      if (!expand) {
+        manageOpenMonths.clear();
+        manageOpenWeeks.clear();
+      } else {
+        assignments.forEach(a => {
+          const info = getCalendarWeekInfo(a.due);
+          manageOpenMonths.add(info.monthKey);
+          manageOpenWeeks.add(info.weekKey);
+        });
+      }
+      renderManageList();
+    };
+
+    window.toggleManageExamMonth = function(mKey) {
+      if (manageExamOpenMonths.has(mKey)) manageExamOpenMonths.delete(mKey);
+      else manageExamOpenMonths.add(mKey);
+      renderManageExams();
+    };
+
+    window.toggleManageExamWeek = function(wKey) {
+      if (manageExamOpenWeeks.has(wKey)) manageExamOpenWeeks.delete(wKey);
+      else manageExamOpenWeeks.add(wKey);
+      renderManageExams();
+    };
+
+    window.toggleAllManageExamAccordions = function(expand) {
+      if (!expand) {
+        manageExamOpenMonths.clear();
+        manageExamOpenWeeks.clear();
+      } else {
+        exams.forEach(e => {
+          const info = getCalendarWeekInfo(e.date || e.due);
+          manageExamOpenMonths.add(info.monthKey);
+          manageExamOpenWeeks.add(info.weekKey);
+        });
+      }
+      renderManageExams();
+    };
+
     function countSubmittedForAssignment(assignId) {
       const prefix = `${assignId}|`;
       let count = 0;
@@ -862,18 +945,60 @@
       $('examCalendarMonthLabel').textContent=`${['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][m]} ${y+543}`;
       const items=exams.map(e=>({...e,date:formatInputDate(e.date||e.due)})).filter(e=>e.date); let html=['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'].map(x=>`<div class="calendar-weekday">${x}</div>`).join('');
       for(let i=0;i<offset;i++) html+='<div class="calendar-day muted"></div>';
-      for(let d=1;d<=days;d++){const key=calendarKey(new Date(y,m,d)), list=items.filter(x=>x.date===key); html+=`<div class="calendar-day"><div class="day-number">${d}</div>${list.map(x=>`<div class="calendar-event exam"><strong>${x.title}</strong><small>${x.time||'ทั้งวัน'}${x.endTime?'–'+x.endTime:''} · ${x.subject||''}</small></div>`).join('')}</div>`;}
+      for(let d=1;d<=days;d++){const key=calendarKey(new Date(y,m,d)), list=items.filter(x=>x.date===key).sort((a,b)=>examStartMinutes(a.time)-examStartMinutes(b.time)); html+=`<div class="calendar-day"><div class="day-number">${d}</div>${list.map(x=>`<div class="calendar-event exam"><strong>${x.title}</strong><small>${x.time||'ทั้งวัน'}${x.endTime?'–'+x.endTime:''} · ${x.subject||''}</small></div>`).join('')}</div>`;}
       $('examCalendarGrid').innerHTML=`<div class="calendar-grid">${html}</div>`;
     }
     function renderExams() {
       if (!exams.length) { $('examListContainer').innerHTML='<p style="color:var(--muted)">ยังไม่มีข้อสอบที่อนุมัติแล้ว</p>'; return; }
       const groups={}; exams.forEach(e=>{const info=getCalendarWeekInfo(e.date||e.due), key=info.monthKey+'|'+info.weekKey+'|'+(e.subject||'ไม่ระบุวิชา'); (groups[key] ||= {info,subject:e.subject||'ไม่ระบุวิชา',items:[]}).items.push(e);});
-      $('examListContainer').innerHTML=Object.values(groups).sort((a,b)=>a.info.timestamp-b.info.timestamp).map(g=>`<div class="subject-group"><div class="subject-title">📝 ${g.subject}</div><div class="week-box"><div class="week-header">${g.info.monthLabel} · ${g.info.weekLabel}</div><div class="week-body">${g.items.sort((a,b)=>String(a.date||a.due).localeCompare(String(b.date||b.due))).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}</span></div></div></div>`).join('')}</div></div></div>`).join('');
+      $('examListContainer').innerHTML=Object.values(groups).sort((a,b)=>a.info.timestamp-b.info.timestamp).map(g=>`<div class="subject-group"><div class="subject-title">📝 ${g.subject}</div><div class="week-box"><div class="week-header">${g.info.monthLabel} · ${g.info.weekLabel}</div><div class="week-body">${g.items.sort(compareExamDateTime).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}</span></div></div></div>`).join('')}</div></div></div>`).join('');
     }
     function renderManageExams() {
       const el=$('manageExamListContainer'); if(!el) return;
-      if(!exams.length){el.innerHTML='<p style="color:var(--muted)">ยังไม่มีข้อสอบ</p>';return;}
-      el.innerHTML=exams.map(e=>`<div class="assign-card exam-card"><div><div class="assign-topic" style="border-left:4px solid ${subjectColor(e.subject)};padding-left:8px">${e.subject} · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">${e.description||e.content||'-'}</div><div class="assign-meta">เวลา ${e.time||'ไม่ระบุ'}${e.endTime?'–'+e.endTime:''}</div></div><div style="display:flex;gap:8px;align-items:center"><input type="color" value="${subjectColor(e.subject)}" title="เปลี่ยนสีวิชา" data-subject="${e.subject}" onchange="saveSubjectColor(this.dataset.subject,this.value)" style="width:38px;height:32px;padding:2px"><button class="btn btn-sm" onclick="openEditExam('${e.id}')">แก้ไข</button><button class="btn btn-sm btn-danger" onclick="deleteExam('${e.id}')">ลบ</button></div></div>`).join('');
+      const fSub=$('manageExamFilterSubject').value;
+      const q=$('manageExamSearchBox').value.toLowerCase().trim();
+      const filtered=exams.filter(e=>{
+        if(fSub && e.subject!==fSub) return false;
+        return !q || `${e.title} ${e.topic||''} ${e.subject||''} ${e.description||e.content||''}`.toLowerCase().includes(q);
+      });
+      if(!filtered.length){el.innerHTML=`<p style="color:var(--muted);text-align:center;padding:20px;">${exams.length?'ไม่พบรายการข้อสอบ':'ยังไม่มีข้อสอบ'}</p>`;return;}
+
+      const monthMap={};
+      filtered.forEach(e=>{
+        const info=getCalendarWeekInfo(e.date||e.due);
+        monthMap[info.monthKey] ||= {monthKey:info.monthKey,monthLabel:info.monthLabel,weeks:{}};
+        monthMap[info.monthKey].weeks[info.weekKey] ||= {weekKey:info.weekKey,weekNum:info.weekNum,weekLabel:info.weekLabel,items:[]};
+        monthMap[info.monthKey].weeks[info.weekKey].items.push({...e,_ts:info.timestamp});
+      });
+      const months=Object.values(monthMap).sort((a,b)=>b.monthKey.localeCompare(a.monthKey));
+      if(!initializedManageExamAccordions && months.length){
+        manageExamOpenMonths.add(months[0].monthKey);
+        Object.keys(months[0].weeks).forEach(w=>manageExamOpenWeeks.add(w));
+        initializedManageExamAccordions=true;
+      }
+
+      let html='';
+      months.forEach((month,mi)=>{
+        const monthOpen=manageExamOpenMonths.has(month.monthKey)||!!q;
+        const weeks=Object.values(month.weeks).sort((a,b)=>b.weekNum-a.weekNum);
+        const count=weeks.reduce((n,w)=>n+w.items.length,0);
+        html+=`<div class="month-box"><button type="button" class="month-header" onclick="toggleManageExamMonth('${month.monthKey}')"><div><span>${monthOpen?'▼':'▶'} 🗓️ เดือน${month.monthLabel}</span>${mi===0?'<span class="pill pill-latest">เดือนล่าสุด</span>':''}</div><span class="pill">${count} งาน</span></button><div class="month-body ${monthOpen?'':'collapsed'}">`;
+        weeks.forEach(week=>{
+          const weekOpen=manageExamOpenWeeks.has(week.weekKey)||!!q;
+          const subjects={};
+          week.items.forEach(item=>(subjects[item.subject||'ไม่ระบุวิชา'] ||= []).push(item));
+          html+=`<div class="week-box"><button type="button" class="week-header" onclick="toggleManageExamWeek('${week.weekKey}')"><span>${weekOpen?'▼':'▶'} 📌 ${week.weekLabel}</span><span class="pill">${week.items.length} งาน</span></button><div class="week-body ${weekOpen?'':'collapsed'}">`;
+          Object.entries(subjects).forEach(([subject,items])=>{
+            items.sort((a,b)=>compareExamDateTime(a,b,-1));
+            html+=`<div class="subject-group"><div class="subject-title">📝 ${subject}</div>`;
+            items.forEach(e=>{ html+=`<div class="assign-card exam-card"><div style="flex:1;min-width:240px"><div class="assign-topic" style="border-left:4px solid ${subjectColor(e.subject)};padding-left:8px">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">${e.description||e.content||'-'}</div><div class="assign-meta">เวลา ${e.time||'ไม่ระบุ'}${e.endTime?'–'+e.endTime:''}</div></div><div style="display:flex;gap:8px;align-items:center"><input type="color" value="${subjectColor(e.subject)}" title="เปลี่ยนสีวิชา" data-subject="${e.subject||''}" onchange="saveSubjectColor(this.dataset.subject,this.value)" style="width:38px;height:32px;padding:2px"><button class="btn btn-sm" onclick="openEditExam('${e.id}')">แก้ไข</button><button class="btn btn-sm btn-danger" onclick="deleteExam('${e.id}')">ลบ</button></div></div>`; });
+            html+='</div>';
+          });
+          html+='</div></div>';
+        });
+        html+='</div></div>';
+      });
+      el.innerHTML=html;
     }
     function applyCalendarSubjectColors() {
       document.querySelectorAll('.calendar-event').forEach(el => {
@@ -894,7 +1019,7 @@
     function renderAccounts() {
       if (!$('accountListContainer')) return;
       if (!accounts.length) { $('accountListContainer').innerHTML='<p style="color:var(--muted)">ยังไม่มีข้อมูลบัญชีจากชีท Users</p>'; return; }
-      $('accountListContainer').innerHTML=accounts.map(a=>`<div class="account-row"><div><strong>${a.email}</strong><div class="${a.blocked?'blocked':''}">${a.blocked?'ถูกบล็อก':'ใช้งานปกติ'}</div></div><div style="display:flex;gap:8px"><button class="btn btn-sm" onclick="toggleAccount('${a.email}',${!a.blocked})">${a.blocked?'ปลดบล็อก':'บล็อกอีเมล'}</button><button class="btn btn-danger btn-sm" onclick="deleteAccount('${a.email}')">ลบบัญชี</button></div></div>`).join('');
+      $('accountListContainer').innerHTML=accounts.map(a=>{const name=a.linkedName||a.studentName||a.profileName||''; return `<div class="account-row"><div><strong>${a.email}</strong><div style="color:var(--accent);">ใช้ชื่อ: ${name || 'ยังไม่ได้ตั้งชื่อโปรไฟล์'}</div><div class="${a.blocked?'blocked':''}">${a.blocked?'ถูกบล็อก':'ใช้งานปกติ'}</div></div><div style="display:flex;gap:8px"><button class="btn btn-sm" onclick="toggleAccount('${a.email}',${!a.blocked})">${a.blocked?'ปลดบล็อก':'บล็อกอีเมล'}</button><button class="btn btn-danger btn-sm" onclick="deleteAccount('${a.email}')">ลบบัญชี</button></div></div>`;}).join('');
     }
     const examOpenGroups = new Set();
     window.toggleExamGroup = function(id) {
@@ -904,7 +1029,7 @@
     function renderExams() {
       if (!exams.length) { $('examListContainer').innerHTML='<p style="color:var(--muted)">ยังไม่มีข้อสอบที่อนุมัติแล้ว</p>'; return; }
       const groups={}; exams.forEach(e=>{const info=getCalendarWeekInfo(e.date||e.due), key=info.monthKey+'|'+info.weekKey+'|'+(e.subject||'ไม่ระบุวิชา'); (groups[key] ||= {info,subject:e.subject||'ไม่ระบุวิชา',items:[]}).items.push(e);});
-      $('examListContainer').innerHTML=Object.values(groups).sort((a,b)=>a.info.timestamp-b.info.timestamp).map((g,i)=>{const id='g'+i, collapsed=examOpenGroups.has(id)?'collapsed':''; return `<div class="subject-group"><div class="subject-title">📝 ${g.subject}</div><div class="week-box"><button class="week-header" onclick="toggleExamGroup('${id}')">${g.info.monthLabel} · ${g.info.weekLabel}<span>⌄</span></button><div class="week-body ${collapsed}" id="exam-group-${id}">${g.items.sort((a,b)=>String(a.date||a.due).localeCompare(String(b.date||b.due))).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}</span></div></div></div>`).join('')}</div></div></div>`;}).join('');
+      $('examListContainer').innerHTML=Object.values(groups).sort((a,b)=>a.info.timestamp-b.info.timestamp).map((g,i)=>{const id='g'+i, collapsed=examOpenGroups.has(id)?'collapsed':''; return `<div class="subject-group"><div class="subject-title">📝 ${g.subject}</div><div class="week-box"><button class="week-header" onclick="toggleExamGroup('${id}')">${g.info.monthLabel} · ${g.info.weekLabel}<span>⌄</span></button><div class="week-body ${collapsed}" id="exam-group-${id}">${g.items.sort(compareExamDateTime).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}</span></div></div></div>`).join('')}</div></div></div>`;}).join('');
     }
     window.toggleAccount=async function(email,blocked){ try { await callApi('setUserBlocked',{targetEmail:email,blocked}); toast(blocked?'บล็อกอีเมลแล้ว':'ปลดบล็อกอีเมลแล้ว'); connect(); } catch(e){toast(e.message);} };
     function renderExams() {
@@ -918,13 +1043,13 @@
         months[info.monthKey].weeks[info.weekKey].subjects[subject] ||= [];
         months[info.monthKey].weeks[info.weekKey].subjects[subject].push(e);
       });
-      $('examListContainer').innerHTML=Object.values(months).sort((a,b)=>a.timestamp-b.timestamp).map((month,mi)=>`<div class="month-box"><button class="month-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${month.label}</span><span>⌄</span></button><div class="month-body">${Object.values(month.weeks).sort((a,b)=>a.timestamp-b.timestamp).map((week,wi)=>`<div class="week-box"><button class="week-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${week.label}</span><span>⌄</span></button><div class="week-body">${Object.entries(week.subjects).map(([subject,items])=>`<div class="subject-group"><div class="subject-title">📝 ${subject}</div>${items.sort((a,b)=>String(a.date||a.due).localeCompare(String(b.date||b.due))).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}${e.endTime?'–'+e.endTime:''}</span></div></div></div>`).join('')}</div>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+      $('examListContainer').innerHTML=Object.values(months).sort((a,b)=>a.timestamp-b.timestamp).map((month,mi)=>`<div class="month-box"><button class="month-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${month.label}</span><span>⌄</span></button><div class="month-body">${Object.values(month.weeks).sort((a,b)=>a.timestamp-b.timestamp).map((week,wi)=>`<div class="week-box"><button class="week-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${week.label}</span><span>⌄</span></button><div class="week-body">${Object.entries(week.subjects).map(([subject,items])=>`<div class="subject-group"><div class="subject-title">📝 ${subject}</div>${items.sort(compareExamDateTime).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}${e.endTime?'–'+e.endTime:''}</span></div></div></div>`).join('')}</div>`).join('')}</div></div>`).join('')}</div></div>`).join('');
     }
     function renderExams() {
       if (!exams.length) { $('examListContainer').innerHTML='<p style="color:var(--muted)">ยังไม่มีข้อสอบที่อนุมัติแล้ว</p>'; return; }
       const months={};
       exams.forEach(e=>{const info=getCalendarWeekInfo(e.date||e.due); months[info.monthKey] ||= {label:info.monthLabel,timestamp:info.timestamp,weeks:{}}; months[info.monthKey].weeks[info.weekKey] ||= {label:info.weekLabel,timestamp:info.timestamp,subjects:{}}; const s=e.subject||'ไม่ระบุวิชา'; (months[info.monthKey].weeks[info.weekKey].subjects[s] ||= []).push(e);});
-      $('examListContainer').innerHTML=Object.values(months).sort((a,b)=>b.timestamp-a.timestamp).map(month=>`<div class="month-box"><button class="month-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${month.label}</span><span>⌄</span></button><div class="month-body">${Object.values(month.weeks).sort((a,b)=>b.timestamp-a.timestamp).map(week=>`<div class="week-box"><button class="week-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${week.label}</span><span>⌄</span></button><div class="week-body">${Object.entries(week.subjects).map(([subject,items])=>`<div class="subject-group"><div class="subject-title">📝 ${subject}</div>${items.sort((a,b)=>String(b.date||b.due).localeCompare(String(a.date||a.due))).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}${e.endTime?'–'+e.endTime:''}</span></div></div></div>`).join('')}</div>`).join('')}</div></div>`).join('')}</div></div>`).join('');
+      $('examListContainer').innerHTML=Object.values(months).sort((a,b)=>b.timestamp-a.timestamp).map(month=>`<div class="month-box"><button class="month-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${month.label}</span><span>⌄</span></button><div class="month-body">${Object.values(month.weeks).sort((a,b)=>b.timestamp-a.timestamp).map(week=>`<div class="week-box"><button class="week-header" onclick="this.nextElementSibling.classList.toggle('collapsed')"><span>${week.label}</span><span>⌄</span></button><div class="week-body">${Object.entries(week.subjects).map(([subject,items])=>`<div class="subject-group"><div class="subject-title">📝 ${subject}</div>${items.sort((a,b)=>compareExamDateTime(a,b,-1)).map(e=>`<div class="assign-card exam-card"><div style="flex:1"><div class="assign-topic">สอบ · ${formatThaiDateBE(e.date||e.due)}</div><div class="assign-title-row"><span class="assign-title">${e.title}</span>${getPriorityBadge(e.priority)}</div><div class="assign-desc">เนื้อหา: ${e.description||e.content||'-'}</div><div class="assign-meta"><span>เวลา ${e.time||'ไม่ระบุ'}${e.endTime?'–'+e.endTime:''}</span></div></div></div>`).join('')}</div>`).join('')}</div></div>`).join('')}</div></div>`).join('');
     }
     window.deleteAccount=async function(email){
       if(!confirm(`ครั้งที่ 1/3: ต้องการลบบัญชี ${email} หรือไม่?`)) return;
@@ -945,11 +1070,19 @@
       $("filterSubject").innerHTML = subOptions;
       $("filterSubject").value = curFilter;
 
-      const curOvFilter = $("ovFilterSubject").value;
-      $("ovFilterSubject").innerHTML = subOptions;
-      $("ovFilterSubject").value = curOvFilter;
+      const curManageFilter = $("manageFilterSubject").value;
+      $("manageFilterSubject").innerHTML = subOptions;
+      $("manageFilterSubject").value = curManageFilter;
+
+      const examSubjects = [...new Set(exams.map(e => e.subject).filter(Boolean))];
+      const curManageExamFilter = $("manageExamFilterSubject").value;
+      $("manageExamFilterSubject").innerHTML = `<option value="">ทุกวิชา</option>` + examSubjects.map(s => `<option value="${s}">${s}</option>`).join("");
+      $("manageExamFilterSubject").value = curManageExamFilter;
 
       $("studentDatalist").innerHTML = students.map(st => `<option value="${st}">`).join("");
+      $("ovStudentDatalist").innerHTML = [...new Set([...students, ...Object.keys(statuses).map(k => k.split("|")[1]).filter(Boolean)])].sort().map(st => `<option value="${st}"></option>`).join("");
+      $("ovSubjectDatalist").innerHTML = subjects.sort().map(s => `<option value="${s}"></option>`).join("");
+      $("ovAssignmentDatalist").innerHTML = assignments.map(a => `<option value="${a.title}"></option>`).join("");
       let subjectDatalist = $("subjectDatalist");
       if (!subjectDatalist) { subjectDatalist = document.createElement("datalist"); subjectDatalist.id = "subjectDatalist"; document.body.appendChild(subjectDatalist); }
       const approvedSubjects = [...new Set([...assignments.map(a => a.subject), ...exams.map(e => e.subject)].filter(Boolean))].sort();
@@ -1160,27 +1293,35 @@
 
     // Admin: Overview Table
     function renderOverviewTable() {
-      const fSub = $("ovFilterSubject").value;
-      const q = $("ovSearch").value.toLowerCase().trim();
+      const studentQuery = $("ovStudentSearch").value.toLowerCase().trim();
+      const subjectQuery = $("ovSubjectSearch").value.toLowerCase().trim();
+      const assignmentQuery = $("ovAssignmentSearch").value.toLowerCase().trim();
       const allNamesSet = new Set(students);
       Object.keys(statuses).forEach(k => {
         const parts = k.split("|");
         if (parts[1]) allNamesSet.add(parts[1]);
       });
-      const allNames = [...allNamesSet];
+      const allNames = [...allNamesSet].filter(st => !studentQuery || st.toLowerCase().includes(studentQuery));
+      const filteredAssignments = assignments.filter(a =>
+        (!subjectQuery || String(a.subject || "").toLowerCase().includes(subjectQuery)) &&
+        (!assignmentQuery || `${a.title || ""} ${a.topic || ""}`.toLowerCase().includes(assignmentQuery))
+      );
 
       let html = "";
       allNames.forEach(st => {
-        assignments.forEach(a => {
-          if (fSub && a.subject !== fSub) return;
-          if (q && !(`${st} ${a.title} ${a.subject}`.toLowerCase().includes(q))) return;
+        const rows = filteredAssignments.map(a => {
           const key = `${a.id}|${st}`;
           const isDone = statuses[key] === "submitted";
           const detail = submissionDetails[key] || {};
+          return { a, isDone, detail };
+        });
+        if (!rows.length) return;
+        rows.forEach(({ a, isDone, detail }, rowIndex) => {
           html += `
             <tr>
-              <td><strong>${st}</strong></td>
-              <td><small style="color:var(--accent);">${a.subject}</small><br>${a.title}</td>
+              ${rowIndex === 0 ? `<td rowspan="${rows.length}"><strong>${st}</strong></td>` : ""}
+              <td><small style="color:var(--accent);">${a.subject || "ไม่ระบุวิชา"}</small></td>
+              <td>${a.title}</td>
               <td>${isDone ? '<span class="pill">ส่งแล้ว</span>' : '<span style="color:var(--muted);">ยังไม่ส่ง</span>'}</td>
               <td><small style="color:var(--muted);">${detail.updatedBy || "-"}</small></td>
               <td>
@@ -1208,27 +1349,104 @@
 
     // Admin: Manage Assignments
     function renderManageList() {
-      if (!assignments.length) {
-        $("manageListContainer").innerHTML = `<p style="color:var(--muted);">ยังไม่มีรายการการบ้าน</p>`;
+      const fSub = $("manageFilterSubject").value;
+      const q = $("manageSearchBox").value.toLowerCase().trim();
+      const filtered = assignments.filter(a => {
+        if (fSub && a.subject !== fSub) return false;
+        if (q && !(`${a.title} ${a.topic} ${a.subject} ${a.description}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        $("manageListContainer").innerHTML = `<p style="color:var(--muted); text-align:center; padding:20px;">${assignments.length ? "ไม่พบรายการการบ้าน" : "ยังไม่มีรายการการบ้าน"}</p>`;
         return;
       }
-      $("manageListContainer").innerHTML = assignments.map(a => `
-        <div class="assign-card">
-          <div>
-            <div class="assign-topic">${a.subject} • ${a.topic || "ทั่วไป"}</div>
-            <div class="assign-title-row">
-              <span class="assign-title">${a.title}</span>
-              ${getPriorityBadge(a.priority)}
-            </div>
-            <div class="assign-desc">${a.description || "-"}</div>
-            <div class="assign-meta"><span>📅 กำหนดส่ง: ${formatThaiDateBE(a.due)}</span></div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-sm" onclick="openEditAssign('${a.id}')">แก้ไข</button>
-            <button class="btn btn-sm btn-danger" onclick="deleteAssign('${a.id}')">ลบ</button>
-          </div>
-        </div>
-      `).join("");
+
+      const monthMap = {};
+      filtered.forEach(a => {
+        const info = getCalendarWeekInfo(a.due);
+        if (!monthMap[info.monthKey]) {
+          monthMap[info.monthKey] = { monthKey: info.monthKey, monthLabel: info.monthLabel, weeks: {} };
+        }
+        if (!monthMap[info.monthKey].weeks[info.weekKey]) {
+          monthMap[info.monthKey].weeks[info.weekKey] = {
+            weekKey: info.weekKey, weekNum: info.weekNum, weekLabel: info.weekLabel, items: []
+          };
+        }
+        monthMap[info.monthKey].weeks[info.weekKey].items.push({ ...a, _ts: info.timestamp });
+      });
+
+      const sortedMonths = Object.values(monthMap).sort((a, b) => b.monthKey.localeCompare(a.monthKey));
+      if (!initializedManageAccordions && sortedMonths.length > 0) {
+        const latestM = sortedMonths[0];
+        manageOpenMonths.add(latestM.monthKey);
+        Object.keys(latestM.weeks).forEach(wk => manageOpenWeeks.add(wk));
+        initializedManageAccordions = true;
+      }
+
+      let html = "";
+      sortedMonths.forEach((mObj, idx) => {
+        const isMonthOpen = manageOpenMonths.has(mObj.monthKey) || !!q;
+        const sortedWeeks = Object.values(mObj.weeks).sort((a, b) => b.weekNum - a.weekNum);
+        const totalInMonth = sortedWeeks.reduce((sum, w) => sum + w.items.length, 0);
+
+        html += `
+          <div class="month-box">
+            <button type="button" class="month-header" onclick="toggleManageMonth('${mObj.monthKey}')">
+              <div>
+                <span>${isMonthOpen ? "▼" : "▶"} 🗓️ เดือน${mObj.monthLabel}</span>
+                ${idx === 0 ? '<span class="pill pill-latest">เดือนล่าสุด</span>' : ''}
+              </div>
+              <span class="pill">${totalInMonth} งาน</span>
+            </button>
+            <div class="month-body ${isMonthOpen ? "" : "collapsed"}">`;
+
+        sortedWeeks.forEach(wObj => {
+          const isWeekOpen = manageOpenWeeks.has(wObj.weekKey) || !!q;
+          const subjectGroups = {};
+          wObj.items.forEach(item => {
+            const sub = item.subject || "ทั่วไป";
+            (subjectGroups[sub] ||= []).push(item);
+          });
+
+          html += `
+            <div class="week-box">
+              <button type="button" class="week-header" onclick="toggleManageWeek('${wObj.weekKey}')">
+                <span>${isWeekOpen ? "▼" : "▶"} 📌 ${wObj.weekLabel}</span>
+                <span class="pill">${wObj.items.length} งาน</span>
+              </button>
+              <div class="week-body ${isWeekOpen ? "" : "collapsed"}">`;
+
+          Object.entries(subjectGroups).forEach(([sub, list]) => {
+            list.sort((a, b) => b._ts - a._ts);
+            html += `<div class="subject-group"><div class="subject-title">📘 ${sub}</div>`;
+            list.forEach(a => {
+              html += `
+                <div class="assign-card">
+                  <div style="flex:1; min-width:240px;">
+                    <div class="assign-topic">${a.topic || "ทั่วไป"}</div>
+                    <div class="assign-title-row">
+                      <span class="assign-title">${a.title}</span>
+                      ${getPriorityBadge(a.priority)}
+                    </div>
+                    <div class="assign-desc">${a.description || "-"}</div>
+                    <div class="assign-meta"><span>📅 กำหนดส่ง: ${formatThaiDateBE(a.due)}</span></div>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <button class="btn btn-sm" onclick="openEditAssign('${a.id}')">แก้ไข</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteAssign('${a.id}')">ลบ</button>
+                  </div>
+                </div>`;
+            });
+            html += `</div>`;
+          });
+
+          html += `</div></div>`;
+        });
+        html += `</div></div>`;
+      });
+
+      $("manageListContainer").innerHTML = html;
     }
 
     $("openAddAssignBtn").onclick = () => {
@@ -1421,12 +1639,17 @@
 
     $("filterSubject").onchange = renderAssignmentList;
     $("searchBox").oninput = renderAssignmentList;
-    $("ovFilterSubject").onchange = renderOverviewTable;
-    $("ovSearch").oninput = renderOverviewTable;
-    $("calendarPrev").onclick = () => { calendarCursor.setMonth(calendarCursor.getMonth()-1); renderCalendar(); };
-    $("calendarNext").onclick = () => { calendarCursor.setMonth(calendarCursor.getMonth()+1); renderCalendar(); };
-    $("examCalendarPrev").onclick = () => { calendarCursor.setMonth(calendarCursor.getMonth()-1); renderExamCalendar(); };
-    $("examCalendarNext").onclick = () => { calendarCursor.setMonth(calendarCursor.getMonth()+1); renderExamCalendar(); };
+    $("manageFilterSubject").onchange = renderManageList;
+    $("manageSearchBox").oninput = renderManageList;
+    $("manageExamFilterSubject").onchange = renderManageExams;
+    $("manageExamSearchBox").oninput = renderManageExams;
+    $("ovStudentSearch").oninput = renderOverviewTable;
+    $("ovSubjectSearch").oninput = renderOverviewTable;
+    $("ovAssignmentSearch").oninput = renderOverviewTable;
+    $("calendarPrev").onclick = () => { calendarCursor.setMonth(calendarCursor.getMonth()-1); renderCalendar(); applyCalendarSubjectColors(); };
+    $("calendarNext").onclick = () => { calendarCursor.setMonth(calendarCursor.getMonth()+1); renderCalendar(); applyCalendarSubjectColors(); };
+    $("examCalendarPrev").onclick = () => { calendarCursor.setMonth(calendarCursor.getMonth()-1); renderExamCalendar(); applyCalendarSubjectColors(); };
+    $("examCalendarNext").onclick = () => { calendarCursor.setMonth(calendarCursor.getMonth()+1); renderExamCalendar(); applyCalendarSubjectColors(); };
 
     // Init
     connect();
