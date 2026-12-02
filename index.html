@@ -172,7 +172,9 @@
     .calendar-weekday { color:var(--muted); text-align:center; font-size:12px; padding:5px; }
     .calendar-day { min-height:112px; background:#0b1222; border:1px solid var(--border); border-radius:10px; padding:7px; }
     .calendar-day.muted { opacity:.4; }
-    .calendar-day.today { border-color:var(--accent); box-shadow:0 0 0 1px rgba(52,211,153,.22); }
+    .calendar-day.today { position:relative; overflow:hidden; border-color:var(--accent); box-shadow:0 0 0 1px rgba(52,211,153,.22), inset 0 0 34px rgba(249,115,22,.12); }
+    .calendar-day.today::before { content:'🔥'; position:absolute; z-index:0; left:50%; bottom:-20px; transform:translateX(-50%); font-size:clamp(72px, 9vw, 118px); line-height:1; opacity:.2; filter:saturate(1.35) drop-shadow(0 -4px 12px rgba(251,146,60,.5)); pointer-events:none; user-select:none; }
+    .calendar-day.today > * { position:relative; z-index:1; }
     .day-number { font-size:12px; font-weight:700; margin-bottom:5px; }
     .calendar-event { display:block; border-left:5px solid var(--event-color, var(--accent)); background:color-mix(in srgb, var(--event-color, var(--accent)) 24%, #0b1222); border-radius:6px; padding:5px 6px; margin:6px 0 9px 0; font-size:11px; line-height:1.35; box-shadow:7px 7px 0 var(--priority-color,rgba(51,65,85,.78)); }
     .calendar-event.important { border-left-color:var(--event-color, var(--accent)); background:color-mix(in srgb, var(--event-color, var(--accent)) 24%, #0b1222); }
@@ -945,7 +947,7 @@
       $('examCalendarMonthLabel').textContent=`${['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][m]} ${y+543}`;
       const items=exams.map(e=>({...e,date:formatInputDate(e.date||e.due)})).filter(e=>e.date); let html=['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'].map(x=>`<div class="calendar-weekday">${x}</div>`).join('');
       for(let i=0;i<offset;i++) html+='<div class="calendar-day muted"></div>';
-      for(let d=1;d<=days;d++){const key=calendarKey(new Date(y,m,d)), list=items.filter(x=>x.date===key).sort((a,b)=>examStartMinutes(a.time)-examStartMinutes(b.time)); html+=`<div class="calendar-day"><div class="day-number">${d}</div>${list.map(x=>`<div class="calendar-event exam"><strong>${x.title}</strong><small>${x.time||'ทั้งวัน'}${x.endTime?'–'+x.endTime:''} · ${x.subject||''}</small></div>`).join('')}</div>`;}
+      for(let d=1;d<=days;d++){const key=calendarKey(new Date(y,m,d)), today=calendarKey(new Date())===key, list=items.filter(x=>x.date===key).sort((a,b)=>examStartMinutes(a.time)-examStartMinutes(b.time)); html+=`<div class="calendar-day ${today?'today':''}"><div class="day-number">${d}</div>${list.map(x=>`<div class="calendar-event exam"><strong>${x.title}</strong><small>${x.time||'ทั้งวัน'}${x.endTime?'–'+x.endTime:''} · ${x.subject||''}</small></div>`).join('')}</div>`;}
       $('examCalendarGrid').innerHTML=`<div class="calendar-grid">${html}</div>`;
     }
     function renderExams() {
